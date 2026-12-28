@@ -28,3 +28,11 @@ Run 2 without caching would have cost about $0.004786 (computed from the same to
 
 Practice: 8 of 13 (1 C, 2 D, 3 A, 4 A, 7 D), 29 December 2026
 Missed: 1 (Domain 1, to re-read 21.8), 2 (Domain 2, to re-read 30.4), 3 (Domain 2, to re-read 21.8), 4 (Domain 4, to re-read 21.10), 7 (Domain 5, to re-read 21.12)
+
+## Reflection
+
+**What I learned:** I learned how to manage turn limits, retries, cost budgets, partial results and tracing.
+
+**What was hard, and how I got past it:** The hard part was understanding failure handling and cost control, and I got past it by testing different scenarios and studying the traces.
+
+**What I will learn next on my own:** Next I will learn more about tracing and handling real API failures on my own.
