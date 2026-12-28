@@ -22,3 +22,8 @@ The system prompt and tool definitions (1,156 tokens) are marked for caching.
 
 Run 2 without caching would have cost about $0.004786 (computed from the same token counts, not run), so caching saved about $0.0004, or 9%. The two runs cost almost the same: the cache saved $0.000133 on run 2's first call, and longer output took it back. Output is about half of the cost, and caching doesn't touch it.
 
+
+## Practice questions
+
+Practice: 8 of 13 (1 C, 2 D, 3 A, 4 A, 7 D), 29 December 2026
+Missed: 1 (Domain 1, to re-read 21.8), 2 (Domain 2, to re-read 30.4), 3 (Domain 2, to re-read 21.8), 4 (Domain 4, to re-read 21.10), 7 (Domain 5, to re-read 21.12)
