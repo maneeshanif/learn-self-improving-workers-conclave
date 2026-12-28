@@ -1,6 +1,8 @@
 # Step 01 notes
 
 Model: claude-haiku-5-5
+Route: On my own
+Hours: total about 3
 
 ## Decisions
 

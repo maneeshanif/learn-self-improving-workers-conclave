@@ -1,6 +1,6 @@
 # Lesson progress
 
-- Step: 01, the agent loop by hand
-- Finished: setup, seed data, design call, loop, tests, two real runs, trace, practice score, reflection, fork sync
-- Next: answer in your own words where the loop decides which tools run, what is kept, and when to stop (`worker/src/loop.ts`); then the teacher talk and the `step-01-done` tag
-- Check again: who chooses known and unknown lookups; a required tool field that always has a value; what to do with a refusal when nobody is on duty
+- Step: 02, stops, failures and traces (not started)
+- Finished: Step 00 and Step 01 (tagged)
+- Next: open `step-02-stops-failures-and-traces`, starting with its first instruction
+- Check again: what happens when the API call itself fails; who chooses known and unknown lookups; a required tool field that always has a value; a refusal when nobody is on duty
