@@ -10,7 +10,11 @@ Result: pass.
 
 ## 2. Git, GitHub Desktop and your Claude project
 
-Result: not passed yet. The first progress commit was made and pushed by Claude at my request, and check 2 asks that I commit and tag myself.
+Result: not passed. Claude made and pushed the Step 00 commits and the `step-00-done` tag at my request, and check 2 asks that I make them myself.
+
+I work in Claude Code inside my local clone, where `AGENTS.md` says never to commit or push (I overrode that for Step 00). I have not made a separate project in the Claude app.
+
+Skills: I uploaded the work-checker and practice-questions zips to my Claude account (Claude could not check this). Both self-tests pass on this computer (53/53 and 39/39) after fixing two Windows bugs.
 
 ## 3. A Console workspace with a spending limit
 
@@ -18,10 +22,11 @@ Result: not passed yet. The first progress commit was made and pushed by Claude 
 - Workspace spend limit: $1 a month, set on 28 December 2026 (the Console accepts whole dollars only).
 - Organization limit: $1 a month, of which $0.47 was spent on 28 December 2026.
 - `.env` and `.dev.vars` are git-ignored; `.env.example` holds only a placeholder.
-- API key: in `.env` only, but it belongs to the Default workspace, not the bootcamp one. I chose to keep it; the $1 organization limit caps it.
-- Free AI API provider and its daily limit: not recorded yet.
+- API key: `lsiw-bootcamp`, in the bootcamp workspace, stored in `.env` only; expires 28 January 2027. Tested on 29 December 2026 with one small Haiku call (HTTP 200).
+- The earlier key in the Default workspace is no longer in `.env`.
+- Free AI API: not set up yet, so no provider or daily limit to record.
 
-Result: not passed yet.
+Result: pass for the Claude API route.
 
 ## 4. Reading an agent loop in TypeScript
 
