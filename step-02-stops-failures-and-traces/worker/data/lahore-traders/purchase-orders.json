@@ -1,0 +1,171 @@
+[
+  {
+    "poNumber": "LT-PO-1001",
+    "supplierId": "LT-SUP-1",
+    "orderDate": "2026-12-01",
+    "lines": [
+      {
+        "sku": "FLOUR-20",
+        "description": "Wheat flour, 20 kg bag",
+        "quantity": 17,
+        "unitPrice": 2800
+      }
+    ]
+  },
+  {
+    "poNumber": "LT-PO-1002",
+    "supplierId": "LT-SUP-2",
+    "orderDate": "2026-12-02",
+    "lines": [
+      {
+        "sku": "PAPER-A4",
+        "description": "A4 paper, box of 5 reams",
+        "quantity": 24,
+        "unitPrice": 5500
+      }
+    ]
+  },
+  {
+    "poNumber": "LT-PO-1003",
+    "supplierId": "LT-SUP-3",
+    "orderDate": "2026-12-03",
+    "lines": [
+      {
+        "sku": "JUICE-12",
+        "description": "Mango juice, carton of 12",
+        "quantity": 31,
+        "unitPrice": 1900
+      }
+    ]
+  },
+  {
+    "poNumber": "LT-PO-1004",
+    "supplierId": "LT-SUP-4",
+    "orderDate": "2026-12-04",
+    "lines": [
+      {
+        "sku": "DETER-5",
+        "description": "Detergent, 5 kg",
+        "quantity": 38,
+        "unitPrice": 2100
+      }
+    ]
+  },
+  {
+    "poNumber": "LT-PO-1005",
+    "supplierId": "LT-SUP-1",
+    "orderDate": "2026-12-05",
+    "lines": [
+      {
+        "sku": "FLOUR-20",
+        "description": "Wheat flour, 20 kg bag",
+        "quantity": 14,
+        "unitPrice": 2800
+      }
+    ]
+  },
+  {
+    "poNumber": "LT-PO-1006",
+    "supplierId": "LT-SUP-2",
+    "orderDate": "2026-12-06",
+    "lines": [
+      {
+        "sku": "PAPER-A4",
+        "description": "A4 paper, box of 5 reams",
+        "quantity": 21,
+        "unitPrice": 5500
+      }
+    ]
+  },
+  {
+    "poNumber": "LT-PO-1007",
+    "supplierId": "LT-SUP-3",
+    "orderDate": "2026-12-07",
+    "lines": [
+      {
+        "sku": "JUICE-12",
+        "description": "Mango juice, carton of 12",
+        "quantity": 28,
+        "unitPrice": 1900
+      }
+    ]
+  },
+  {
+    "poNumber": "LT-PO-1008",
+    "supplierId": "LT-SUP-4",
+    "orderDate": "2026-12-08",
+    "lines": [
+      {
+        "sku": "DETER-5",
+        "description": "Detergent, 5 kg",
+        "quantity": 35,
+        "unitPrice": 2100
+      }
+    ]
+  },
+  {
+    "poNumber": "LT-PO-1009",
+    "supplierId": "LT-SUP-1",
+    "orderDate": "2026-12-09",
+    "lines": [
+      {
+        "sku": "FLOUR-20",
+        "description": "Wheat flour, 20 kg bag",
+        "quantity": 11,
+        "unitPrice": 2800
+      }
+    ]
+  },
+  {
+    "poNumber": "LT-PO-1010",
+    "supplierId": "LT-SUP-2",
+    "orderDate": "2026-12-10",
+    "lines": [
+      {
+        "sku": "PAPER-A4",
+        "description": "A4 paper, box of 5 reams",
+        "quantity": 18,
+        "unitPrice": 5500
+      }
+    ]
+  },
+  {
+    "poNumber": "LT-PO-1011",
+    "supplierId": "LT-SUP-3",
+    "orderDate": "2026-12-11",
+    "lines": [
+      {
+        "sku": "JUICE-12",
+        "description": "Mango juice, carton of 12",
+        "quantity": 25,
+        "unitPrice": 1900
+      }
+    ]
+  },
+  {
+    "poNumber": "LT-PO-1012",
+    "supplierId": "LT-SUP-4",
+    "orderDate": "2026-12-12",
+    "lines": [
+      {
+        "sku": "DETER-5",
+        "description": "Detergent, 5 kg",
+        "quantity": 32,
+        "unitPrice": 2100
+      }
+    ]
+  },
+  {
+    "poNumber": "LT-PO-1013",
+    "supplierId": "LT-SUP-1",
+    "orderDate": "2026-12-13",
+    "lines": [
+      {
+        "sku": "FLOUR-20",
+        "description": "Wheat flour, 20 kg bag",
+        "quantity": 39,
+        "unitPrice": 2800
+      }
+    ]
+  }
+]

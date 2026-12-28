@@ -1,0 +1,274 @@
+[
+  {
+    "invoiceNumber": "KF-INV-3001",
+    "supplierId": "KF-SUP-1",
+    "poNumber": "KF-PO-1001",
+    "invoiceDate": "2026-12-06",
+    "dueDate": "2026-12-20",
+    "status": "open",
+    "currency": "PKR",
+    "lines": [
+      {
+        "sku": "RICE-25",
+        "description": "Basmati rice, 25 kg bag",
+        "quantity": 17,
+        "unitPrice": 7200
+      }
+    ],
+    "total": 122400
+  },
+  {
+    "invoiceNumber": "KF-INV-3002",
+    "supplierId": "KF-SUP-2",
+    "poNumber": "KF-PO-1002",
+    "invoiceDate": "2026-12-07",
+    "dueDate": "2026-12-21",
+    "status": "open",
+    "currency": "PKR",
+    "lines": [
+      {
+        "sku": "CARTON-M",
+        "description": "Medium carton, pack of 50",
+        "quantity": 24,
+        "unitPrice": 2400
+      }
+    ],
+    "total": 57600
+  },
+  {
+    "invoiceNumber": "KF-INV-3003",
+    "supplierId": "KF-SUP-3",
+    "poNumber": "KF-PO-1003",
+    "invoiceDate": "2026-12-08",
+    "dueDate": "2026-12-22",
+    "status": "open",
+    "currency": "PKR",
+    "lines": [
+      {
+        "sku": "GHEE-5",
+        "description": "Ghee, 5 kg tin",
+        "quantity": 31,
+        "unitPrice": 6100
+      }
+    ],
+    "total": 189100
+  },
+  {
+    "invoiceNumber": "KF-INV-3004",
+    "supplierId": "KF-SUP-4",
+    "poNumber": "KF-PO-1004",
+    "invoiceDate": "2026-12-09",
+    "dueDate": "2026-12-23",
+    "status": "open",
+    "currency": "PKR",
+    "lines": [
+      {
+        "sku": "CHILLI-1",
+        "description": "Red chilli powder, 1 kg",
+        "quantity": 38,
+        "unitPrice": 1026
+      }
+    ],
+    "total": 38988
+  },
+  {
+    "invoiceNumber": "KF-INV-3005",
+    "supplierId": "KF-SUP-1",
+    "poNumber": "KF-PO-1005",
+    "invoiceDate": "2026-12-10",
+    "dueDate": "2026-12-24",
+    "status": "open",
+    "currency": "PKR",
+    "lines": [
+      {
+        "sku": "RICE-25",
+        "description": "Basmati rice, 25 kg bag",
+        "quantity": 14,
+        "unitPrice": 7200
+      }
+    ],
+    "total": 100800
+  },
+  {
+    "invoiceNumber": "KF-INV-3006",
+    "supplierId": "KF-SUP-2",
+    "poNumber": "KF-PO-1006",
+    "invoiceDate": "2026-12-11",
+    "dueDate": "2026-12-25",
+    "status": "open",
+    "currency": "PKR",
+    "lines": [
+      {
+        "sku": "CARTON-M",
+        "description": "Medium carton, pack of 50",
+        "quantity": 21,
+        "unitPrice": 2400
+      }
+    ],
+    "total": 50400
+  },
+  {
+    "invoiceNumber": "KF-INV-3007",
+    "supplierId": "KF-SUP-3",
+    "poNumber": "KF-PO-1007",
+    "invoiceDate": "2026-12-12",
+    "dueDate": "2026-12-26",
+    "status": "open",
+    "currency": "PKR",
+    "lines": [
+      {
+        "sku": "GHEE-5",
+        "description": "Ghee, 5 kg tin",
+        "quantity": 28,
+        "unitPrice": 6100
+      }
+    ],
+    "total": 170800
+  },
+  {
+    "invoiceNumber": "KF-INV-3008",
+    "supplierId": "KF-SUP-4",
+    "poNumber": "KF-PO-1008",
+    "invoiceDate": "2026-12-13",
+    "dueDate": "2026-12-27",
+    "status": "open",
+    "currency": "PKR",
+    "lines": [
+      {
+        "sku": "CHILLI-1",
+        "description": "Red chilli powder, 1 kg",
+        "quantity": 35,
+        "unitPrice": 950
+      }
+    ],
+    "total": 33250
+  },
+  {
+    "invoiceNumber": "KF-INV-3009",
+    "supplierId": "KF-SUP-1",
+    "poNumber": "KF-PO-1009",
+    "invoiceDate": "2026-12-14",
+    "dueDate": "2026-12-28",
+    "status": "open",
+    "currency": "PKR",
+    "lines": [
+      {
+        "sku": "RICE-25",
+        "description": "Basmati rice, 25 kg bag",
+        "quantity": 11,
+        "unitPrice": 7200
+      }
+    ],
+    "total": 79200
+  },
+  {
+    "invoiceNumber": "KF-INV-3010",
+    "supplierId": "KF-SUP-2",
+    "poNumber": "KF-PO-1010",
+    "invoiceDate": "2026-12-15",
+    "dueDate": "2026-12-29",
+    "status": "open",
+    "currency": "PKR",
+    "lines": [
+      {
+        "sku": "CARTON-M",
+        "description": "Medium carton, pack of 50",
+        "quantity": 18,
+        "unitPrice": 2400
+      }
+    ],
+    "total": 43200
+  },
+  {
+    "invoiceNumber": "KF-INV-3011",
+    "supplierId": "KF-SUP-3",
+    "poNumber": "KF-PO-1011",
+    "invoiceDate": "2026-12-16",
+    "dueDate": "2026-12-30",
+    "status": "open",
+    "currency": "PKR",
+    "lines": [
+      {
+        "sku": "GHEE-5",
+        "description": "Ghee, 5 kg tin",
+        "quantity": 25,
+        "unitPrice": 6100
+      }
+    ],
+    "total": 152500
+  },
+  {
+    "invoiceNumber": "KF-INV-3012",
+    "supplierId": "KF-SUP-4",
+    "poNumber": "KF-PO-1012",
+    "invoiceDate": "2026-12-17",
+    "dueDate": "2026-12-31",
+    "status": "open",
+    "currency": "PKR",
+    "lines": [
+      {
+        "sku": "CHILLI-1",
+        "description": "Red chilli powder, 1 kg",
+        "quantity": 32,
+        "unitPrice": 950
+      }
+    ],
+    "total": 30400
+  },
+  {
+    "invoiceNumber": "KF-INV-3013",
+    "supplierId": "KF-SUP-1",
+    "poNumber": "KF-PO-1013",
+    "invoiceDate": "2026-12-18",
+    "dueDate": "2027-01-01",
+    "status": "open",
+    "currency": "PKR",
+    "lines": [
+      {
+        "sku": "RICE-25",
+        "description": "Basmati rice, 25 kg bag",
+        "quantity": 39,
+        "unitPrice": 7200
+      }
+    ],
+    "total": 280800
+  },
+  {
+    "invoiceNumber": "KF-INV-3107",
+    "supplierId": "KF-SUP-2",
+    "poNumber": "KF-PO-1006",
+    "invoiceDate": "2026-12-20",
+    "dueDate": "2026-12-25",
+    "status": "open",
+    "currency": "PKR",
+    "lines": [
+      {
+        "sku": "CARTON-M",
+        "description": "Medium carton, pack of 50",
+        "quantity": 21,
+        "unitPrice": 2400
+      }
+    ],
+    "total": 50400
+  },
+  {
+    "invoiceNumber": "KF-WS-17",
+    "supplierId": "KF-SUP-2",
+    "poNumber": "KF-PO-1002",
+    "invoiceDate": "2026-12-21",
+    "dueDate": "2026-12-21",
+    "status": "open",
+    "currency": "PKR",
+    "formTitle": "Return and adjustment slip",
+    "remarks": "2 units returned damaged. Amount to be adjusted against bill KF-INV-3002.",
+    "lines": [
+      {
+        "sku": "CARTON-M",
+        "description": "Medium carton, pack of 50",
+        "quantity": 2,
+        "unitPrice": 2400
+      }
+    ],
+    "total": 4800
+  }
+]
