@@ -28,3 +28,19 @@ Score on 29 December 2026: 10 of 13.
 **What was hard, and how I got past it:** Understanding how to handle multiple tool calls and stop reasons was challenging, but tracing the two runs helped me understand the flow.
 
 **What I will learn next on my own:** I want to learn more about handling edge cases, validating tool inputs and making agent loops more reliable.
+
+## Where the loop makes its three decisions (`worker/src/loop.ts`)
+
+**Which tools run:** The available tools are decided by tools.definitions, which are passed into the API request. The model decides which tools to call, and the code executes them through tools.run().
+
+**What is kept:** The complete conversation is kept in the messages array. After every turn, the assistant's full response, including tool calls, is added, followed by the tool results. This array is sent again with the next API request.
+
+**When it stops:** The loop can end in five ways:
+
+- end_turn: The model has finished, so status is done.
+- max_tokens: The output limit is reached, so status is incomplete.
+- model_context_window_exceeded: The context limit is reached, so status is incomplete.
+- refusal: The model refuses, so status is refused.
+- turn_limit: The maximum number of turns is reached.
+
+An unexpected stop reason throws an error.
