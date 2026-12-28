@@ -1,0 +1,171 @@
+[
+  {
+    "poNumber": "KF-PO-1001",
+    "supplierId": "KF-SUP-1",
+    "orderDate": "2026-12-01",
+    "lines": [
+      {
+        "sku": "RICE-25",
+        "description": "Basmati rice, 25 kg bag",
+        "quantity": 17,
+        "unitPrice": 7200
+      }
+    ]
+  },
+  {
+    "poNumber": "KF-PO-1002",
+    "supplierId": "KF-SUP-2",
+    "orderDate": "2026-12-02",
+    "lines": [
+      {
+        "sku": "CARTON-M",
+        "description": "Medium carton, pack of 50",
+        "quantity": 24,
+        "unitPrice": 2400
+      }
+    ]
+  },
+  {
+    "poNumber": "KF-PO-1003",
+    "supplierId": "KF-SUP-3",
+    "orderDate": "2026-12-03",
+    "lines": [
+      {
+        "sku": "GHEE-5",
+        "description": "Ghee, 5 kg tin",
+        "quantity": 31,
+        "unitPrice": 6100
+      }
+    ]
+  },
+  {
+    "poNumber": "KF-PO-1004",
+    "supplierId": "KF-SUP-4",
+    "orderDate": "2026-12-04",
+    "lines": [
+      {
+        "sku": "CHILLI-1",
+        "description": "Red chilli powder, 1 kg",
+        "quantity": 38,
+        "unitPrice": 950
+      }
+    ]
+  },
+  {
+    "poNumber": "KF-PO-1005",
+    "supplierId": "KF-SUP-1",
+    "orderDate": "2026-12-05",
+    "lines": [
+      {
+        "sku": "RICE-25",
+        "description": "Basmati rice, 25 kg bag",
+        "quantity": 14,
+        "unitPrice": 7200
+      }
+    ]
+  },
+  {
+    "poNumber": "KF-PO-1006",
+    "supplierId": "KF-SUP-2",
+    "orderDate": "2026-12-06",
+    "lines": [
+      {
+        "sku": "CARTON-M",
+        "description": "Medium carton, pack of 50",
+        "quantity": 21,
+        "unitPrice": 2400
+      }
+    ]
+  },
+  {
+    "poNumber": "KF-PO-1007",
+    "supplierId": "KF-SUP-3",
+    "orderDate": "2026-12-07",
+    "lines": [
+      {
+        "sku": "GHEE-5",
+        "description": "Ghee, 5 kg tin",
+        "quantity": 28,
+        "unitPrice": 6100
+      }
+    ]
+  },
+  {
+    "poNumber": "KF-PO-1008",
+    "supplierId": "KF-SUP-4",
+    "orderDate": "2026-12-08",
+    "lines": [
+      {
+        "sku": "CHILLI-1",
+        "description": "Red chilli powder, 1 kg",
+        "quantity": 35,
+        "unitPrice": 950
+      }
+    ]
+  },
+  {
+    "poNumber": "KF-PO-1009",
+    "supplierId": "KF-SUP-1",
+    "orderDate": "2026-12-09",
+    "lines": [
+      {
+        "sku": "RICE-25",
+        "description": "Basmati rice, 25 kg bag",
+        "quantity": 11,
+        "unitPrice": 7200
+      }
+    ]
+  },
+  {
+    "poNumber": "KF-PO-1010",
+    "supplierId": "KF-SUP-2",
+    "orderDate": "2026-12-10",
+    "lines": [
+      {
+        "sku": "CARTON-M",
+        "description": "Medium carton, pack of 50",
+        "quantity": 18,
+        "unitPrice": 2400
+      }
+    ]
+  },
+  {
+    "poNumber": "KF-PO-1011",
+    "supplierId": "KF-SUP-3",
+    "orderDate": "2026-12-11",
+    "lines": [
+      {
+        "sku": "GHEE-5",
+        "description": "Ghee, 5 kg tin",
+        "quantity": 25,
+        "unitPrice": 6100
+      }
+    ]
+  },
+  {
+    "poNumber": "KF-PO-1012",
+    "supplierId": "KF-SUP-4",
+    "orderDate": "2026-12-12",
+    "lines": [
+      {
+        "sku": "CHILLI-1",
+        "description": "Red chilli powder, 1 kg",
+        "quantity": 32,
+        "unitPrice": 950
+      }
+    ]
+  },
+  {
+    "poNumber": "KF-PO-1013",
+    "supplierId": "KF-SUP-1",
+    "orderDate": "2026-12-13",
+    "lines": [
+      {
+        "sku": "RICE-25",
+        "description": "Basmati rice, 25 kg bag",
+        "quantity": 39,
+        "unitPrice": 7200
+      }
+    ]
+  }
+]

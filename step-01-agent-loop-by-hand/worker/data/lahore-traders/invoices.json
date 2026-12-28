@@ -1,0 +1,274 @@
+[
+  {
+    "invoiceNumber": "LT-INV-3001",
+    "supplierId": "LT-SUP-1",
+    "poNumber": "LT-PO-1001",
+    "invoiceDate": "2026-12-06",
+    "dueDate": "2026-12-20",
+    "status": "open",
+    "currency": "PKR",
+    "lines": [
+      {
+        "sku": "FLOUR-20",
+        "description": "Wheat flour, 20 kg bag",
+        "quantity": 17,
+        "unitPrice": 2800
+      }
+    ],
+    "total": 47600
+  },
+  {
+    "invoiceNumber": "LT-INV-3002",
+    "supplierId": "LT-SUP-2",
+    "poNumber": "LT-PO-1002",
+    "invoiceDate": "2026-12-07",
+    "dueDate": "2026-12-21",
+    "status": "open",
+    "currency": "PKR",
+    "lines": [
+      {
+        "sku": "PAPER-A4",
+        "description": "A4 paper, box of 5 reams",
+        "quantity": 24,
+        "unitPrice": 5500
+      }
+    ],
+    "total": 132000
+  },
+  {
+    "invoiceNumber": "LT-INV-3003",
+    "supplierId": "LT-SUP-3",
+    "poNumber": "LT-PO-1003",
+    "invoiceDate": "2026-12-08",
+    "dueDate": "2026-12-22",
+    "status": "open",
+    "currency": "PKR",
+    "lines": [
+      {
+        "sku": "JUICE-12",
+        "description": "Mango juice, carton of 12",
+        "quantity": 31,
+        "unitPrice": 1900
+      }
+    ],
+    "total": 58900
+  },
+  {
+    "invoiceNumber": "LT-INV-3004",
+    "supplierId": "LT-SUP-4",
+    "poNumber": "LT-PO-1004",
+    "invoiceDate": "2026-12-09",
+    "dueDate": "2026-12-23",
+    "status": "open",
+    "currency": "PKR",
+    "lines": [
+      {
+        "sku": "DETER-5",
+        "description": "Detergent, 5 kg",
+        "quantity": 38,
+        "unitPrice": 2268
+      }
+    ],
+    "total": 86184
+  },
+  {
+    "invoiceNumber": "LT-INV-3005",
+    "supplierId": "LT-SUP-1",
+    "poNumber": "LT-PO-1005",
+    "invoiceDate": "2026-12-10",
+    "dueDate": "2026-12-24",
+    "status": "open",
+    "currency": "PKR",
+    "lines": [
+      {
+        "sku": "FLOUR-20",
+        "description": "Wheat flour, 20 kg bag",
+        "quantity": 14,
+        "unitPrice": 2800
+      }
+    ],
+    "total": 39200
+  },
+  {
+    "invoiceNumber": "LT-INV-3006",
+    "supplierId": "LT-SUP-2",
+    "poNumber": "LT-PO-1006",
+    "invoiceDate": "2026-12-11",
+    "dueDate": "2026-12-25",
+    "status": "open",
+    "currency": "PKR",
+    "lines": [
+      {
+        "sku": "PAPER-A4",
+        "description": "A4 paper, box of 5 reams",
+        "quantity": 21,
+        "unitPrice": 5500
+      }
+    ],
+    "total": 115500
+  },
+  {
+    "invoiceNumber": "LT-INV-3007",
+    "supplierId": "LT-SUP-3",
+    "poNumber": "LT-PO-1007",
+    "invoiceDate": "2026-12-12",
+    "dueDate": "2026-12-26",
+    "status": "open",
+    "currency": "PKR",
+    "lines": [
+      {
+        "sku": "JUICE-12",
+        "description": "Mango juice, carton of 12",
+        "quantity": 28,
+        "unitPrice": 1900
+      }
+    ],
+    "total": 53200
+  },
+  {
+    "invoiceNumber": "LT-INV-3008",
+    "supplierId": "LT-SUP-4",
+    "poNumber": "LT-PO-1008",
+    "invoiceDate": "2026-12-13",
+    "dueDate": "2026-12-27",
+    "status": "open",
+    "currency": "PKR",
+    "lines": [
+      {
+        "sku": "DETER-5",
+        "description": "Detergent, 5 kg",
+        "quantity": 35,
+        "unitPrice": 2100
+      }
+    ],
+    "total": 73500
+  },
+  {
+    "invoiceNumber": "LT-INV-3009",
+    "supplierId": "LT-SUP-1",
+    "poNumber": "LT-PO-1009",
+    "invoiceDate": "2026-12-14",
+    "dueDate": "2026-12-28",
+    "status": "open",
+    "currency": "PKR",
+    "lines": [
+      {
+        "sku": "FLOUR-20",
+        "description": "Wheat flour, 20 kg bag",
+        "quantity": 11,
+        "unitPrice": 2800
+      }
+    ],
+    "total": 30800
+  },
+  {
+    "invoiceNumber": "LT-INV-3010",
+    "supplierId": "LT-SUP-2",
+    "poNumber": "LT-PO-1010",
+    "invoiceDate": "2026-12-15",
+    "dueDate": "2026-12-29",
+    "status": "open",
+    "currency": "PKR",
+    "lines": [
+      {
+        "sku": "PAPER-A4",
+        "description": "A4 paper, box of 5 reams",
+        "quantity": 18,
+        "unitPrice": 5500
+      }
+    ],
+    "total": 99000
+  },
+  {
+    "invoiceNumber": "LT-INV-3011",
+    "supplierId": "LT-SUP-3",
+    "poNumber": "LT-PO-1011",
+    "invoiceDate": "2026-12-16",
+    "dueDate": "2026-12-30",
+    "status": "open",
+    "currency": "PKR",
+    "lines": [
+      {
+        "sku": "JUICE-12",
+        "description": "Mango juice, carton of 12",
+        "quantity": 25,
+        "unitPrice": 1900
+      }
+    ],
+    "total": 47500
+  },
+  {
+    "invoiceNumber": "LT-INV-3012",
+    "supplierId": "LT-SUP-4",
+    "poNumber": "LT-PO-1012",
+    "invoiceDate": "2026-12-17",
+    "dueDate": "2026-12-31",
+    "status": "open",
+    "currency": "PKR",
+    "lines": [
+      {
+        "sku": "DETER-5",
+        "description": "Detergent, 5 kg",
+        "quantity": 32,
+        "unitPrice": 2100
+      }
+    ],
+    "total": 67200
+  },
+  {
+    "invoiceNumber": "LT-INV-3013",
+    "supplierId": "LT-SUP-1",
+    "poNumber": "LT-PO-1013",
+    "invoiceDate": "2026-12-18",
+    "dueDate": "2027-01-01",
+    "status": "open",
+    "currency": "PKR",
+    "lines": [
+      {
+        "sku": "FLOUR-20",
+        "description": "Wheat flour, 20 kg bag",
+        "quantity": 39,
+        "unitPrice": 2800
+      }
+    ],
+    "total": 109200
+  },
+  {
+    "invoiceNumber": "LT-INV-3107",
+    "supplierId": "LT-SUP-2",
+    "poNumber": "LT-PO-1006",
+    "invoiceDate": "2026-12-20",
+    "dueDate": "2026-12-25",
+    "status": "open",
+    "currency": "PKR",
+    "lines": [
+      {
+        "sku": "PAPER-A4",
+        "description": "A4 paper, box of 5 reams",
+        "quantity": 21,
+        "unitPrice": 5500
+      }
+    ],
+    "total": 115500
+  },
+  {
+    "invoiceNumber": "LT-WS-17",
+    "supplierId": "LT-SUP-2",
+    "poNumber": "LT-PO-1002",
+    "invoiceDate": "2026-12-21",
+    "dueDate": "2026-12-21",
+    "status": "open",
+    "currency": "PKR",
+    "formTitle": "Return and adjustment slip",
+    "remarks": "2 units returned damaged. Amount to be adjusted against bill LT-INV-3002.",
+    "lines": [
+      {
+        "sku": "PAPER-A4",
+        "description": "A4 paper, box of 5 reams",
+        "quantity": 2,
+        "unitPrice": 5500
+      }
+    ],
+    "total": 11000
+  }
+]
