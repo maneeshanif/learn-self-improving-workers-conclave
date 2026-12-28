@@ -1,0 +1,145 @@
+[
+  {
+    "receiptNumber": "KF-GRN-2001",
+    "poNumber": "KF-PO-1001",
+    "receivedDate": "2026-12-05",
+    "lines": [
+      {
+        "sku": "RICE-25",
+        "quantityReceived": 17
+      }
+    ]
+  },
+  {
+    "receiptNumber": "KF-GRN-2002",
+    "poNumber": "KF-PO-1002",
+    "receivedDate": "2026-12-06",
+    "lines": [
+      {
+        "sku": "CARTON-M",
+        "quantityReceived": 24
+      }
+    ]
+  },
+  {
+    "receiptNumber": "KF-GRN-2003",
+    "poNumber": "KF-PO-1003",
+    "receivedDate": "2026-12-07",
+    "lines": [
+      {
+        "sku": "GHEE-5",
+        "quantityReceived": 31
+      }
+    ]
+  },
+  {
+    "receiptNumber": "KF-GRN-2004",
+    "poNumber": "KF-PO-1004",
+    "receivedDate": "2026-12-08",
+    "lines": [
+      {
+        "sku": "CHILLI-1",
+        "quantityReceived": 38
+      }
+    ]
+  },
+  {
+    "receiptNumber": "KF-GRN-2005",
+    "poNumber": "KF-PO-1005",
+    "receivedDate": "2026-12-09",
+    "lines": [
+      {
+        "sku": "RICE-25",
+        "quantityReceived": 14
+      }
+    ]
+  },
+  {
+    "receiptNumber": "KF-GRN-2006",
+    "poNumber": "KF-PO-1006",
+    "receivedDate": "2026-12-10",
+    "lines": [
+      {
+        "sku": "CARTON-M",
+        "quantityReceived": 21
+      }
+    ]
+  },
+  {
+    "receiptNumber": "KF-GRN-2007",
+    "poNumber": "KF-PO-1007",
+    "receivedDate": "2026-12-11",
+    "lines": [
+      {
+        "sku": "GHEE-5",
+        "quantityReceived": 28
+      }
+    ]
+  },
+  {
+    "receiptNumber": "KF-GRN-2008",
+    "poNumber": "KF-PO-1008",
+    "receivedDate": "2026-12-12",
+    "lines": [
+      {
+        "sku": "CHILLI-1",
+        "quantityReceived": 35
+      }
+    ]
+  },
+  {
+    "receiptNumber": "KF-GRN-2009",
+    "poNumber": "KF-PO-1009",
+    "receivedDate": "2026-12-13",
+    "lines": [
+      {
+        "sku": "RICE-25",
+        "quantityReceived": 7
+      }
+    ]
+  },
+  {
+    "receiptNumber": "KF-GRN-2010",
+    "poNumber": "KF-PO-1010",
+    "receivedDate": "2026-12-14",
+    "lines": [
+      {
+        "sku": "CARTON-M",
+        "quantityReceived": 18
+      }
+    ]
+  },
+  {
+    "receiptNumber": "KF-GRN-2011",
+    "poNumber": "KF-PO-1011",
+    "receivedDate": "2026-12-15",
+    "lines": [
+      {
+        "sku": "GHEE-5",
+        "quantityReceived": 25
+      }
+    ]
+  },
+  {
+    "receiptNumber": "KF-GRN-2012",
+    "poNumber": "KF-PO-1012",
+    "receivedDate": "2026-12-16",
+    "lines": [
+      {
+        "sku": "CHILLI-1",
+        "quantityReceived": 32
+      }
+    ]
+  },
+  {
+    "receiptNumber": "KF-GRN-2013",
+    "poNumber": "KF-PO-1013",
+    "receivedDate": "2026-12-17",
+    "lines": [
+      {
+        "sku": "RICE-25",
+        "quantityReceived": 39
+      }
+    ]
+  }
+]

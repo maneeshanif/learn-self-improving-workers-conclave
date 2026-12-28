@@ -1,0 +1,28 @@
+{
+  "name": "lsiw-step-03-worker",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "triage": "node --env-file-if-exists=../../.env src/triage.ts",
+    "dev": "node --watch --env-file-if-exists=../../.env src/triage.ts",
+    "trace": "node src/show-trace.ts",
+    "test": "vitest run --passWithNoTests",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.25.0",
+    "@opentelemetry/api": "1.9.1",
+    "@opentelemetry/otlp-transformer": "0.223.0",
+    "@opentelemetry/resources": "2.12.0",
+    "@opentelemetry/sdk-trace-base": "2.12.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  }
+}
