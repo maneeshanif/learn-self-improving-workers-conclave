@@ -25,6 +25,13 @@ const result = await runLoop({
   prompt: "Triage the open supplier documents.",
 });
 
+for (const t of result.turns) {
+  console.log(`turn ${t.turn}: stop_reason=${t.stopReason}, tokens in ${t.input}, out ${t.output}`);
+  for (const s of result.spans.filter((span) => span.turn === t.turn)) {
+    console.log(`  ${s.ok ? "ok  " : "FAIL"} ${s.tool} ${JSON.stringify(s.input)} ${s.ms} ms`);
+  }
+}
+console.log();
 console.log(result.text);
 console.log(`\nstatus: ${result.status}`);
 console.log(`model: ${MODEL}, tokens in: ${result.usage.input}, out: ${result.usage.output}`);
