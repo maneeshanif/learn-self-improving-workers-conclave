@@ -2,7 +2,7 @@
 
 Model: claude-haiku-5-5
 Route: On my own
-Hours:
+Hours: total about 2
 
 ## Decisions
 
