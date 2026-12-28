@@ -1,0 +1,23 @@
+# Architecture: Stockroom's AP desk worker (step 03)
+
+## Who calls whom
+
+```mermaid
+flowchart LR
+  W[Worker] -->|asks for the triage| M[Model API]
+  M -->|runs a tool| C[Connector]
+  C -->|reads one company's records| N[(Neon)]
+```
+
+## Where a run's company comes from
+
+The connector gets the company from the worker's service token.
+
+## Boundary rules
+
+The wording of these rules was suggested by an AI assistant; I accepted them.
+
+- Database: Only trusted backend code should access the database.
+- Model: The model must never choose the company or bypass authorization.
+- Business records: The worker must never make unauthorized changes to accounting records.
+- Secrets: API keys and service tokens must never be hardcoded or committed to GitHub.
