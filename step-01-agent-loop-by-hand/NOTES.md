@@ -1,5 +1,7 @@
 # Step 01 notes
 
+Model: claude-haiku-5-5
+
 ## Decisions
 
 | Decision | Options I considered | Who decided | Why | What would change it |
@@ -13,7 +15,8 @@
 
 ## Practice questions
 
-Score on 29 December 2026: 10 of 13.
+Practice: 10 of 13 (1 B, 4 D, 6 C), 29 December 2026
+Missed: 1 (Domain 1, to re-read 27.1), 4 (Domain 8, to re-read 21.2), 6 (Domain 2, to re-read 21.3)
 
 | Missed | Mine | Key | Domain and objective | To re-read |
 | --- | --- | --- | --- | --- |
