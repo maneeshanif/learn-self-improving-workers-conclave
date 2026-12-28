@@ -146,7 +146,7 @@ def sitting_finished(source):
     return os.path.exists(path) and re.search(r"^Finished: ", open(path, encoding="utf-8").read(), re.M) is not None
 
 def answers_file(source):
-    source = source.rstrip("/")
+    source = source.replace(os.sep, "/").rstrip("/")
     if "/work/" in source + "/" and source.split("/").count("work"): return os.path.join(source, "my-answers.md")
     # Step 28 keeps Mock A's and Mock B's answers beside the mocks: my-answers-a.md, my-answers-b.md.
     step, name = os.path.split(source)

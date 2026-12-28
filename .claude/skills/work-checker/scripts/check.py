@@ -404,6 +404,7 @@ def git_findings(step, n):
     return out
 
 def run_cmd(cmd, cwd, timeout=900):
+    if isinstance(cmd, list): cmd = [shutil.which(cmd[0]) or cmd[0], *cmd[1:]]  # Windows: npm is npm.cmd
     try:
         r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout, shell=isinstance(cmd, str))
         return r.returncode, (r.stdout + r.stderr)
