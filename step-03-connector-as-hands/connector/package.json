@@ -24,7 +24,7 @@
     "evals:dashboard": "tsx --env-file=.dev.vars scripts/evals.ts --prompts evals/dashboard-prompts.json",
     "evals:inventory": "tsx --env-file=.dev.vars scripts/evals.ts --prompts evals/inventory-prompts.json",
     "check:architecture": "bash scripts/check-architecture.sh",
-    "deploy": "echo 'Not set up yet: see step 3, instruction 5' && exit 1",
+    "deploy": "npm run build:skills && npm run build:widgets && wrangler deploy",
     "db:seed:ap": "tsx --env-file=.dev.vars scripts/seed-ap.ts"
   },
   "dependencies": {

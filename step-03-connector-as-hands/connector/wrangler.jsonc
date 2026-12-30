@@ -2,7 +2,7 @@
 	"$schema": "node_modules/wrangler/config-schema.json",
 	// Each step deploys as its own Worker, so earlier steps stay live while they are graded.
 	"name": "lsiw-step-03-connector",
-	// PHASE 2: every id below is a placeholder. Create this step's own resources and paste the real ids here.
+	// The ids below belong to this step's own resources (ids are not secrets).
 	"main": "src/index.ts",
 	// The day this step was created. Node.js compatibility is on by default
 	// for dates from 2026-08-04, so no nodejs_compat flag is needed.
@@ -35,7 +35,7 @@
 		{
 			"binding": "AUTH_DB",
 			"database_name": "lsiw-step-03-connector-auth",
-			"database_id": "00000000-0000-0000-0000-000000000000",
+			"database_id": "d64011bb-bb38-497d-842d-9d6e87199672",
 			"migrations_dir": "migrations"
 		}
 	],
@@ -51,8 +51,8 @@
 	// (`wrangler hyperdrive create lsiw-step-03-connector-acme --connection-string=<connector URL of database enterprise_acme> --caching-disabled`).
 	// A new dedicated company means a new binding here and one row in the D1 `tenants` table (see TENANCY.md).
 	"hyperdrive": [
-		{ "binding": "HYPERDRIVE", "id": "00000000000000000000000000000000" },
-		{ "binding": "HYPERDRIVE_ACME", "id": "00000000000000000000000000000000" }
+		{ "binding": "HYPERDRIVE", "id": "b57a938bc56243cb86f76053802ccf91" },
+		{ "binding": "HYPERDRIVE_ACME", "id": "6a61086404b64395965a9b90ef63cbed" }
 	],
 	// Per-company settings cache. Keys always start with the company: org:<orgId>:settings (see src/tenant.ts).
 	// Made with `npx wrangler kv namespace create lsiw-step-03-connector-settings`.
