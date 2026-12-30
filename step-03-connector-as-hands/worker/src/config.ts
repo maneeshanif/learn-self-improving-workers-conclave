@@ -1,6 +1,10 @@
 // The model is pinned here and nowhere else, so a change is one reviewed line.
 export const MODEL = "claude-haiku-5-5";
 
+// The deployed MCP server (../connector). Model API calls it, not this process.
+export const CONNECTOR_URL = "https://lsiw-step-03-connector.manees7865.workers.dev";
+export const CONNECTOR_BETA = "mcp-client-2025-11-20";
+
 // US dollars per million tokens. Checked on 29 December 2026:
 // https://platform.claude.com/docs/en/about-claude/pricing
 export const PRICES = {
