@@ -25,7 +25,8 @@
     "evals:inventory": "tsx --env-file=.dev.vars scripts/evals.ts --prompts evals/inventory-prompts.json",
     "check:architecture": "bash scripts/check-architecture.sh",
     "deploy": "npm run build:skills && npm run build:widgets && wrangler deploy",
-    "db:seed:ap": "tsx --env-file=.dev.vars scripts/seed-ap.ts"
+    "db:seed:ap": "tsx --env-file=.dev.vars scripts/seed-ap.ts",
+    "service": "tsx scripts/service-worker.ts"
   },
   "dependencies": {
     "@better-auth/cimd": "1.7.29",

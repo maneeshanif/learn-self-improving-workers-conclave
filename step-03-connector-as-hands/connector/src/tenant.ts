@@ -36,6 +36,8 @@ export type Tenant = {
   dbBinding: DatabaseBinding;
   /** Ties every log line, queue message and audit entry of this request together. */
   requestId: string;
+  /** Set for a service identity (the AP worker): read-only tools only. See service.ts. */
+  service?: true;
 };
 
 export class NoAccessError extends Error {}

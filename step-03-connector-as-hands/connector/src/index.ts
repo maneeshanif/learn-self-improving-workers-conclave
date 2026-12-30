@@ -36,6 +36,8 @@ import type { PaidPlanId } from "./plans";
 import { registerAuditTools } from "./audit-tools";
 import { registerApTools } from "./ap-tools";
 import { handleDeadLetters, handleImportBatch } from "./import-consumer";
+import { registerInventoryTools } from "./inventory-tools";
+import { isServiceToken, resolveServiceTenant, SERVICE_TOOLS } from "./service";
 
 // A Durable Object class must be exported from the Worker's entry file so Cloudflare can find it (see wrangler.jsonc).
 export { UserState } from "./user-state";
@@ -45,6 +47,21 @@ export { SalesReportWorkflow } from "./sales-report";
 export { CompanyEvents } from "./company-events";
 // And the per-company usage meter (step 20).
 export { CompanyMeter } from "./company-meter";
+
+/**
+ * The server a service identity gets: the four AP reads and nothing else (no screens, skills, events or company
+ * tools). Deny by default: a tool added later is not registered here unless SERVICE_TOOLS names it.
+ */
+function serviceServer(server: McpServer, tenant: Tenant): McpServer {
+  const database = databaseFor(tenant, env);
+  instrument(server, { database, identity: tenant, enforceScopes: false });
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- passes any tool's config and callback straight through
+  const register = server.registerTool.bind(server) as (...args: any[]) => unknown;
+  server.registerTool = ((name: string, ...rest: unknown[]) => (SERVICE_TOOLS.has(name) ? register(name, ...rest) : undefined)) as typeof server.registerTool;
+  registerApTools(server, database, tenant, { toolError, safely });
+  registerInventoryTools(server, database, tenant, { toolError, safely });
+  return server;
+}
 
 /**
  * The factory. The handler calls it on EVERY request, so each request gets a
@@ -69,6 +86,8 @@ const createServer: McpServerFactory = (ctx) => {
     // Every echoed requestState is verified (signature, expiry, company, user, method) BEFORE a handler runs; a bad one never reaches a tool.
     { requestState: { verify: (state, ctx) => codec.verify(state, ctx) } },
   );
+
+  if (tenant.service) return serviceServer(server, tenant);
 
   // The tenant router picks the database (shared or this company's own). Tools get the result and never see the tier.
   const database = databaseFor(tenant, env);
@@ -145,7 +164,7 @@ async function mcpRoute(request: Request, ctx: ExecutionContext): Promise<Respon
     async (req, claims) => {
       let tenant: Tenant;
       try {
-        tenant = await resolveTenant(env.AUTH_DB, claims);
+        tenant = await (isServiceToken(claims) ? resolveServiceTenant : resolveTenant)(env.AUTH_DB, claims);
       } catch (error) {
         if (error instanceof NoAccessError) return forbidden(error.message);
         throw error;

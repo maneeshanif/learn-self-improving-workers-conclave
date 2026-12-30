@@ -5,6 +5,7 @@ import { ORG_CLAIM } from "../src/tenant";
 // The same SQL that is applied to the real D1 database.
 import schemaSql from "../migrations/0001_better_auth.sql?raw";
 import tenantsSql from "../migrations/0002_tenants.sql?raw";
+import serviceSql from "../migrations/0003_service_workers.sql?raw";
 import pg from "pg";
 import { seedCompany as copyDemoCompany } from "../scripts/seed-lib";
 
@@ -20,6 +21,7 @@ export async function ensureSchema() {
     .map((s) => s.trim())
     .filter(Boolean);
   await env.AUTH_DB.batch(statements.map((s) => env.AUTH_DB.prepare(s)));
+  await env.AUTH_DB.prepare(serviceSql.replace("CREATE TABLE", "CREATE TABLE IF NOT EXISTS")).run();
 }
 
 export type Persona = { userId: string; orgId: string; email: string; token: string };
