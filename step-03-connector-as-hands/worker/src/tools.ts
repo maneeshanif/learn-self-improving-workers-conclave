@@ -11,7 +11,7 @@ export type Verdict = z.infer<typeof Verdict>;
 // What this worker reads out of the connector's answers. Only the fields it needs.
 const Listing = z.object({
   invoices: z.array(z.object({ invoice_number: z.string(), po_ref: z.string().nullable() })),
-  unused_credits: z.array(z.object({ credit_number: z.string() })),
+  unused_credits: z.array(z.object({ credit_number: z.string(), against_invoice: z.string().nullable() })),
   next_cursor: z.string().nullable(),
 });
 const ByOrder = z.object({ po_ref: z.string() });
@@ -37,6 +37,7 @@ function jsonIn(text: string): unknown {
 export function createTools() {
   const open = new Map<string, string | null>(); // document number -> purchase order
   const lookedUp = new Set<string>();
+  const credited = new Set<string>(); // invoices with an unused credit recorded against them
   const verdicts = new Map<string, Verdict>();
   let listComplete = false;
 
@@ -46,7 +47,10 @@ export function createTools() {
       const page = Listing.safeParse(jsonIn(resultText));
       if (!page.success) return;
       for (const i of page.data.invoices) open.set(i.invoice_number, i.po_ref);
-      for (const c of page.data.unused_credits) open.set(c.credit_number, null);
+      for (const c of page.data.unused_credits) {
+        open.set(c.credit_number, null);
+        if (c.against_invoice) credited.add(c.against_invoice);
+      }
       listComplete = page.data.next_cursor === null;
       return;
     }
@@ -62,6 +66,10 @@ export function createTools() {
     const po = open.get(verdict.invoice_number);
     if (verdict.verdict !== "needs_person" && !(po && lookedUp.has(`order:${po}`) && lookedUp.has(`receipt:${po}`))) {
       throw new Error(`Look up the purchase order and goods receipt${po ? ` for ${po}` : ""} before this verdict.`);
+    }
+    // The learner's rule (NOTES.md): enforced here, so it can't come out differently from one run to the next.
+    if (verdict.verdict === "match" && credited.has(verdict.invoice_number)) {
+      throw new Error(`${verdict.invoice_number} has an unused credit against it: if it passes the match rule, it needs a person.`);
     }
     verdicts.set(verdict.invoice_number, verdict);
     return { saved: verdict.invoice_number };

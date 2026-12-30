@@ -35,7 +35,7 @@ const use = (id: string, name: string, input: object) => ({ type: "tool_use", id
 const end: Reply = { stop_reason: "end_turn", content: [{ type: "text", text: "done" }] };
 const again = (): Reply => ({ stop_reason: "tool_use", content: [use("a", "record_verdict", {})] });
 const answer = (data: unknown) => `[data note]\n${JSON.stringify(data)}`;
-const listing = answer({ invoices: [{ invoice_number: "KF-INV-3001", po_ref: "KF-PO-1001" }], unused_credits: [{ credit_number: "KF-WS-17" }], next_cursor: null });
+const listing = answer({ invoices: [{ invoice_number: "KF-INV-3001", po_ref: "KF-PO-1001" }], unused_credits: [{ credit_number: "KF-WS-17", against_invoice: null }], next_cursor: null });
 const remote = (id: string, name: string, input: object, text: string, is_error = false) => [
   { type: "mcp_tool_use", id, name, server_name: "stockroom", input },
   { type: "mcp_tool_result", tool_use_id: id, is_error, content: [{ type: "text", text }] },
@@ -179,6 +179,17 @@ describe("partial results", () => {
     expect(() => tools.run("record_verdict", { ...match, invoice_number: "KF-WS-17" })).toThrow();
     tools.run("record_verdict", { ...match, invoice_number: "KF-WS-17", verdict: "needs_person" });
     expect(tools.report().unchecked).toEqual([]);
+  });
+
+  it("sends an invoice with an unused credit against it to a person, and only that one", () => {
+    const tools = createTools();
+    const data = { invoices: ["1001", "1002"].map((n) => ({ invoice_number: `INV-${n}`, po_ref: `PO-${n}` })), unused_credits: [{ credit_number: "CR-1", against_invoice: "INV-1001" }], next_cursor: null };
+    tools.observe("list_open_invoices", {}, answer(data));
+    for (const n of ["1001", "1002"]) for (const tool of ["get_purchase_order", "get_goods_receipt"]) tools.observe(tool, { po_ref: `PO-${n}` }, "ok");
+    expect(() => tools.run("record_verdict", { ...match, invoice_number: "INV-1001" })).toThrow(/needs a person/);
+    tools.run("record_verdict", { ...match, invoice_number: "INV-1001", verdict: "needs_person" });
+    tools.run("record_verdict", { ...match, invoice_number: "INV-1002" });
+    expect(tools.report().checked).toHaveLength(2);
   });
 
   it("never calls a run complete when the list was not read", () => {

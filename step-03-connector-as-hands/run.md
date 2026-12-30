@@ -33,6 +33,10 @@ A real run on 31 December 2026 (Pakistan time) through the MCP connector. `trace
 
 The limits are now 90 seconds per call and 300 per run (NOTES.md, Decisions). Two more Karachi Foods runs finished with no timeout, their long calls taking 62.8 and 58.0 seconds, so the first would have timed out under the old limit. The first of the two marked KF-INV-3002 as match and the second did not, from the same records.
 
+## After the credit rule
+
+The open-credit rule is now decided (NOTES.md): only the invoice a credit is recorded against needs a person, and the worker refuses a match verdict for it. One run per company on that code: both finished, 15 of 15 checked, 10 match, 2 mismatch, 3 needs a person, no failed tool calls. KF-INV-3002 and LT-INV-3002 are needs a person; the same supplier's other invoices are not. Karachi Foods $0.006185, Lahore Traders $0.005923. The table and output above are from the earlier run.
+
 ## Lahore Traders
 
 `npm run triage -- --company lahore-traders`: finished, 2 turns, 15 of 15 checked (11 match, 2 mismatch, 2 needs a person), $0.006353, request ids req_011CiYc6gb7b9Xh7fhGdvw3N and req_011CiYcB2p99LHzVjxAD6Q1m. No Lahore run of step 02 was recorded to compare it with.
