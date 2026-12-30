@@ -29,6 +29,10 @@ A real run on 31 December 2026 (Pakistan time) through the MCP connector. `trace
 - **KF-INV-3002 changed from match to needs a person**, because an unused credit is held against it. LT-INV-3002 is in the same situation and was marked match. The rule does not say what an open credit means for its invoice, so the model decided it two ways.
 - The connector's tools are not in strict mode (only `record_verdict` is). The connector validates their inputs itself.
 
+## After this run: new time limits
+
+The limits are now 90 seconds per call and 300 per run (NOTES.md, Decisions). Two more Karachi Foods runs finished with no timeout, their long calls taking 62.8 and 58.0 seconds, so the first would have timed out under the old limit. The first of the two marked KF-INV-3002 as match and the second did not, from the same records.
+
 ## Lahore Traders
 
 `npm run triage -- --company lahore-traders`: finished, 2 turns, 15 of 15 checked (11 match, 2 mismatch, 2 needs a person), $0.006353, request ids req_011CiYc6gb7b9Xh7fhGdvw3N and req_011CiYcB2p99LHzVjxAD6Q1m. No Lahore run of step 02 was recorded to compare it with.

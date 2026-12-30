@@ -18,8 +18,8 @@ export const PRICES = {
 export const LIMITS = {
   maxTurns: 5,
   maxCostUsd: 0.01,
-  maxSeconds: 180,
-  requestTimeoutSeconds: 60,
+  maxSeconds: 300,
+  requestTimeoutSeconds: 90,
   retryWaitsSeconds: [2, 5],
 };
 export type Limits = typeof LIMITS;
