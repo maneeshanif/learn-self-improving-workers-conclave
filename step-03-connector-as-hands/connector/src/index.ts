@@ -34,6 +34,7 @@ import { parseStripeEvent, verifyStripeSignature } from "./stripe";
 import { billingReturnPage } from "./pages";
 import type { PaidPlanId } from "./plans";
 import { registerAuditTools } from "./audit-tools";
+import { registerApTools } from "./ap-tools";
 import { handleDeadLetters, handleImportBatch } from "./import-consumer";
 
 // A Durable Object class must be exported from the Worker's entry file so Cloudflare can find it (see wrangler.jsonc).
@@ -105,6 +106,7 @@ const createServer: McpServerFactory = (ctx) => {
   registerBillingTools(server, { identity: tenant, billing, env }, { toolError, safely });
   // The audit log (step 16), admin only.
   registerAuditTools(server, { database, identity: tenant }, { toolError, safely });
+  registerApTools(server, database, tenant, { toolError, safely });
   // The company tools: settings (cached in KV under the company's own key), members and invitations.
   registerCompanyTools(
     server,
