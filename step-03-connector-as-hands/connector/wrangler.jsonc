@@ -56,7 +56,7 @@
 	],
 	// Per-company settings cache. Keys always start with the company: org:<orgId>:settings (see src/tenant.ts).
 	// Made with `npx wrangler kv namespace create lsiw-step-03-connector-settings`.
-	"kv_namespaces": [{ "binding": "SETTINGS_KV", "id": "00000000000000000000000000000000" }],
+	"kv_namespaces": [{ "binding": "SETTINGS_KV", "id": "0875255931494527a6ce040a5eeee6ab" }],
 	// Better Auth imports "zod/v4" while the MCP SDK imports "zod". Both would be bundled as two
 	// separate copies and the Worker would stop at startup with "ZodLazy is not a constructor".
 	// Pointing "zod/v4" at "zod" gives the bundle one copy.
