@@ -1,11 +1,11 @@
-# Architecture: Stockroom's AP desk worker (step 03)
+# Architecture: Stockroom's AP desk worker (step 04)
 
 ## Who calls whom
 
 ```mermaid
 flowchart LR
   W[Worker] -->|asks for the triage| M[Model API]
-  M -->|runs a tool| C[Connector]
+  W -->|runs a tool| C[Connector]
   C -->|reads one company's records| N[(Neon)]
 ```
 
@@ -29,9 +29,9 @@ Claude wrote this table at my request. It is not my own wording.
 
 | Tool | Who makes the call | Whose account it uses | What leaves your side |
 | --- | --- | --- | --- |
-| list_open_invoices | Model API | Karachi Foods AP worker's service token | The service token, the connector's address and the tool's name. Its result (invoice headers and the unused credit) is sent again in the next request |
-| get_invoice | Model API | The same token | The same token. Its result (one invoice with its lines and credits) is sent again in the next request |
-| get_purchase_order | Model API | The same token | The same token. Its result (ordered quantities and costs) is sent again in the next request |
-| get_goods_receipt | Model API | The same token | The same token. Its result (deliveries, billed totals) is sent again in the next request |
+| list_open_invoices | Worker | Karachi Foods AP worker's service token | The service token and the tool's name, sent only to the connector. Its result (invoice headers and the unused credit) goes to Model API in the next request |
+| get_invoice | Worker | The same token | The same token, sent only to the connector. Its result (one invoice with its lines and credits) goes to Model API in the next request |
+| get_purchase_order | Worker | The same token | The same token, sent only to the connector. Its result (ordered quantities and costs) goes to Model API in the next request |
+| get_goods_receipt | Worker | The same token | The same token, sent only to the connector. Its result (deliveries, billed totals) goes to Model API in the next request |
 
-Every request from the worker also carries the Anthropic API key, the system prompt, the task message and the definition of `record_verdict`. The model chooses each call's arguments on the Model API side, and the connector's results reach Model API before they reach the worker. Unlike the book's version, the connector's token leaves the worker.
+Every request to Model API carries the Anthropic API key, the system prompt, the task message and the definitions of the tools. The connector's token goes only from the worker (and the SDK's process, which the worker starts) to the connector: Model API never receives it. The model only chooses the tool and its arguments, and the connector's results reach the worker before they reach Model API.
