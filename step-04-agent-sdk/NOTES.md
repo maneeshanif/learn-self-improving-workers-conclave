@@ -1,0 +1,45 @@
+# Step 04 notes
+
+Model: claude-haiku-5-5
+
+## The map: where each part of my step 3 loop goes
+
+Claude drafted this table and the next one at my request, from the Agent SDK docs (package version 0.3.358, read 31 December 2026). Nothing here has been run yet.
+
+| Part of my loop | With the SDK | What happens | What I still do |
+| --- | --- | --- | --- |
+| 1. Calls the model | Does it | `query()` starts a Claude Code process on my machine, and it calls the API | Pass the model and my system prompt |
+| 2. Keeps the conversation | Does it | It also writes a transcript to disk by default | Set `persistSession: false` unless I need to resume |
+| 3. Connects to the connector, four read tools only | Does it differently | **My machine calls the connector**, not the Model API. `allowedTools` only approves calls, it does not hide other tools | Pass the token in `mcpServers` headers, and block every other tool |
+| 4. Runs my local tool | Does it differently | It runs a tool I register with `tool()` and sends the result back | The tool's code and its checks, including the unused-credit rule |
+| 5. Goes around until finished | Does it | | Set `maxTurns` |
+| 6. Retries a failed call | Does it differently | 10 retries and 10 minutes per attempt by default | Set `CLAUDE_CODE_MAX_RETRIES` and `API_TIMEOUT_MS` |
+| 7. Limits on turns, time and dollars | Does it differently | `maxTurns` and `maxBudgetUsd` have no default. The dollar cap is an estimate and can be passed. No run time limit | Set both, and stop the run myself after my time limit |
+| 8. Trace | Does it differently | Its own telemetry is off by default and records no content | Keep my spans, built from the messages: session id, request id, cost |
+| 9. Prompt caching | Does it | Automatic, kept for 5 minutes with an API key | Check the cache numbers |
+
+## Defaults that matter for an unattended worker
+
+"Proposed" means not changed yet.
+
+| Setting | Default | Proposed | Why |
+| --- | --- | --- | --- |
+| `tools` | Claude Code's built-in tools (files, shell, web) | `[]` | The job needs none of them |
+| `allowedTools` | empty | the four read tools and `record_verdict` | Approves these without asking; `propose_ready_to_pay` stays off the list so my callback is asked |
+| `permissionMode` | `default`, unless a settings file says otherwise | `default`, set in code | A tool nothing approves is refused |
+| `settingSources` | loads user, project and local settings | `[]` | Settings on my machine could add rules or tools |
+| `strictMcpConfig` | `false` | `true` | Otherwise other MCP servers on this machine can join the run |
+| `env` | the process inherits everything | only what it needs | Today that would include both companies' client secrets |
+| `persistSession` | `true`, under `~/.claude/projects/` | decide with the approval | Resuming a paused run needs the transcript |
+| `maxTurns` | none | 5 | My step 3 limit |
+| `maxBudgetUsd` | none | 0.01 | My step 3 limit; may need another look after the first run |
+| `CLAUDE_CODE_MAX_RETRIES` | 10 | 2 | As many as my loop |
+| `API_TIMEOUT_MS` | 600000 | 90000 | My step 3 limit |
+| `ENABLE_TOOL_SEARCH` | connector tools are loaded on demand | `false` | Four tools need no search, and searching costs turns |
+| `systemPrompt` | a minimal prompt | my own string | My rules |
+| Telemetry | off | off | My own spans stay the record |
+
+## Decisions
+
+| Decision | Options I considered | Who decided | Why | What would change it |
+| --- | --- | --- | --- | --- |
