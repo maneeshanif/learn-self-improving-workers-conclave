@@ -22,3 +22,9 @@ Hours:
 | Time limits (final) | Kept 90 s per call and 300 s per run. When there are many more invoices, the worker should batch them into smaller runs (not built yet) | Me | Smaller runs rather than ever longer limits | (not stated yet) |
 | An invoice that passes the match rule but has an unused credit (31 December 2026) | Verdict: needs a person. The credit stays in the credits table and carries forward (wording from an AI assistant) | Me | A person should confirm how the credit is applied before the invoice is approved | (not stated yet) |
 | An invoice with an unused credit (final) | Only the invoice the credit is recorded against needs a person. The supplier's other invoices follow the normal match rule | Me | The credit stays with the correct invoice, and it avoids unnecessary human reviews | (not stated yet) |
+
+## Reflection
+
+- Learned: I learned how MCP connects a worker to tools and how service identities, permissions and data boundaries keep company data safe. I also learned that tool definitions and consistent business rules matter.
+- Hard: The hardest part was fixing the timeout and credit-matching issues. I got through them by checking the actual runs, finding where the results differed and making the rules consistent in the code.
+- Next: I want to learn more about secure MCP authentication, tool permissions and handling failures in agent workflows.
