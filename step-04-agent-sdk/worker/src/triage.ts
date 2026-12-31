@@ -1,6 +1,6 @@
 import { parseArgs } from "node:util";
 import { runAgent } from "./agent.ts";
-import { listPending } from "./approvals.ts";
+import { heldPath, listPending } from "./approvals.ts";
 import { LIMITS, MODEL, PRICES } from "./config.ts";
 import { COMPANIES, connectorFor } from "./connector.ts";
 import { SYSTEM } from "./prompt.ts";
@@ -60,6 +60,13 @@ const names = [...new Set(result.spans.map((s) => s.tool))];
 console.log(`tools called: ${names.map((n) => `${n} x${result.spans.filter((s) => s.tool === n).length}`).join(", ")}`);
 console.log(`request ids: ${result.requestIds.join(", ")}`);
 console.log(`trace: ${tracePath}`);
+if (result.stop === "held") {
+  console.log(`\nALERT FOR THE STOCKROOM OWNER: this ${company} triage is HELD. Nothing goes for approval.`);
+  for (const f of result.failures ?? []) console.log(`  ${f.invoice ?? "the whole run"}: ${f.why}`);
+  console.log(`All results are saved in ${heldPath("state", result.sessionId)}. After reviewing it, run: npm run check`);
+  console.log("(This alert only prints here: no message is sent.)");
+  process.exitCode = 1;
+}
 if (result.stop === "awaiting_approval") {
   const pending = listPending("state").find((p) => p.sessionId === result.sessionId);
   console.log(`\nWAITING FOR YOUR APPROVAL. Proposed as ready to pay (nothing is paid):`);

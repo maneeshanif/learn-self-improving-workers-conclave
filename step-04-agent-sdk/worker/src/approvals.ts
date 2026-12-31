@@ -2,6 +2,7 @@
 import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
+import { acceptSnapshot, type Failure, type Held } from "./accept.ts";
 import { Verdict } from "./tools.ts";
 
 export const ProposalInput = z.strictObject({
@@ -48,6 +49,33 @@ export function listPending(stateDir: string): Pending[] {
     .map((name) => join(pendingDir(stateDir), name))
     .sort((a, b) => statSync(a).mtimeMs - statSync(b).mtimeMs)
     .map((path) => Pending.parse(JSON.parse(readFileSync(path, "utf8"))));
+}
+
+// A run that fails the acceptance check is kept here, with why, until a person has looked.
+export const heldPath = (stateDir: string, sessionId: string) => join(stateDir, "held", `${sessionId}.json`);
+const HeldFile = Pending.extend({ failures: z.array(z.object({ invoice: z.string().nullable(), why: z.string() })) });
+
+export function saveHeld(stateDir: string, held: Held): void {
+  mkdirSync(join(stateDir, "held"), { recursive: true });
+  writeFileSync(heldPath(stateDir, held.sessionId), JSON.stringify(HeldFile.parse(held), null, 2));
+}
+
+export function listHeld(stateDir: string): Held[] {
+  const dir = join(stateDir, "held");
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir).map((name) => HeldFile.parse(JSON.parse(readFileSync(join(dir, name), "utf8"))));
+}
+
+/** Checks a held run again, as the file now stands. Only a run that passes can go for approval. */
+export function recheck(stateDir: string, held: Held): Failure[] {
+  const { failures: _, ...pending } = held;
+  const failures = acceptSnapshot(pending.snapshot);
+  if (failures.length) saveHeld(stateDir, { ...pending, failures });
+  else {
+    if (pending.proposals.length) savePending(stateDir, pending);
+    rmSync(heldPath(stateDir, pending.sessionId), { force: true });
+  }
+  return failures;
 }
 
 // A reason is model text shaped by supplier paper: a spreadsheet must not run it as a formula.

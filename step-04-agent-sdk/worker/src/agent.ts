@@ -1,7 +1,8 @@
 import { createSdkMcpServer, type HookInput, type Options, query, tool } from "@anthropic-ai/claude-agent-sdk";
 import { SpanStatusCode } from "@opentelemetry/api";
 import { join, resolve } from "node:path";
-import { appendProposals, type Pending, ProposalInput, removePending, savePending } from "./approvals.ts";
+import { acceptSnapshot, type Failure } from "./accept.ts";
+import { appendProposals, type Pending, ProposalInput, removePending, saveHeld, savePending } from "./approvals.ts";
 import { costUsd, type Usage } from "./budget.ts";
 import type { Limits } from "./config.ts";
 import { type Connector, READ_TOOLS } from "./connector.ts";
@@ -11,13 +12,15 @@ import type { RunTrace } from "./trace.ts";
 export type Tools = ReturnType<typeof createTools>;
 /** Turns on propose_ready_to_pay. With `resume`, this is the second half of a run that stopped to ask a person. */
 export type Approval = { company: string; stateDir: string; csv: string; resume?: { pending: Pending; approved: string[] } };
-export type StopReason = "finished" | "turn_limit" | "cost_cap" | "time_limit" | "model_declined" | "awaiting_approval" | "failed";
+export type StopReason = "finished" | "turn_limit" | "cost_cap" | "time_limit" | "model_declined" | "awaiting_approval" | "held" | "failed";
 export type ToolSpan = { turn: number; tool: string; input: unknown; ms: number; ok: boolean; where: "worker" | "connector" };
 export type Turn = { turn: number; stopReason: string | null; input: number; output: number; cacheWrite: number; cacheRead: number; costUsd: number };
 
 export type RunResult = {
   stop: StopReason;
   detail: string;
+  /** Why the acceptance check held the run. */
+  failures?: Failure[];
   sessionId: string;
   requestIds: string[];
   spans: ToolSpan[];
@@ -149,11 +152,12 @@ export async function runAgent(run: RunOptions): Promise<RunResult> {
     const span = trace?.span(`execute_tool ${shortName(hook.tool_name)}`);
     span?.setAttributes({ "gen_ai.operation.name": "execute_tool", "gen_ai.tool.name": shortName(hook.tool_name), "gen_ai.tool.call.id": hook.tool_use_id, "lsiw.input": summary(hook.tool_input) });
     open.set(hook.tool_use_id, span);
-    if (hook.tool_name !== PROPOSE_TOOL || !approval || refusals(hook.tool_input).length) return {}; // canUseTool refuses
+    if (hook.tool_name !== PROPOSE_TOOL || !approval) return {};
     const decide = (permissionDecision: "allow" | "deny" | "defer", permissionDecisionReason?: string) =>
       ({ hookSpecificOutput: { hookEventName: "PreToolUse" as const, permissionDecision, permissionDecisionReason } });
     // No answer yet: end the run here, with the call left pending in the saved session.
-    if (!resume) return decide("defer");
+    if (!resume) return refusals(hook.tool_input).length ? {} : decide("defer"); // canUseTool refuses
+    // The person has answered. The tool itself leaves out anything that is no longer a full match.
     if (resume.approved.length) return decide("allow");
     return decide("deny", "The person rejected every proposal. Do not propose again.");
   };
@@ -331,14 +335,23 @@ export async function runAgent(run: RunOptions): Promise<RunResult> {
   }
   if (timedOut) return finish("time_limit");
   const result = finish(outcome?.stop ?? "failed", outcome?.detail ?? "The SDK ended without a result");
-  if (approval && result.stop === "awaiting_approval" && deferred) {
-    savePending(stateDir!, {
-      sessionId,
+  if (approval && !resume) {
+    const snapshot = tools.snapshot();
+    const complete = result.stop === "finished" || result.stop === "awaiting_approval";
+    const failures = [...(complete ? [] : [{ invoice: null, why: `the run stopped early: ${result.stop} ${result.detail}`.trim() }]), ...acceptSnapshot(snapshot)];
+    const saved = {
+      sessionId: sessionId || `unstarted-${Date.now()}`,
       company: approval.company,
-      proposals: deferred.map((n) => ({ invoice_number: n, reason: tools.reasonFor(n) })),
+      proposals: (deferred ?? []).map((n) => ({ invoice_number: n, reason: tools.reasonFor(n) })),
       spentUsd: Math.max(result.costUsd, result.sdkCostUsd),
-      snapshot: tools.snapshot(),
-    });
+      snapshot,
+    };
+    // One failure holds the whole run: every result is kept, and nothing goes for approval.
+    if (failures.length) {
+      saveHeld(stateDir!, { ...saved, failures });
+      return { ...result, stop: "held", failures };
+    }
+    if (result.stop === "awaiting_approval") savePending(stateDir!, saved);
   }
   if (resume && result.stop === "finished") removePending(stateDir!, resume.pending.sessionId);
   return result;

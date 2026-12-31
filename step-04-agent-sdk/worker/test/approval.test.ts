@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { runAgent } from "../src/agent.ts";
-import { listPending } from "../src/approvals.ts";
+import { listHeld, listPending, recheck } from "../src/approvals.ts";
 import { LIMITS } from "../src/config.ts";
 import { READ_TOOLS } from "../src/connector.ts";
 import { createTools } from "../src/tools.ts";
@@ -89,5 +89,20 @@ describe("propose_ready_to_pay", { timeout: 120_000 }, () => {
     expect(second.stop).toBe("finished");
     expect(lastResult()).toContain("rejected every proposal");
     expect(existsSync(approval.csv)).toBe(false);
+  });
+
+  it("holds the whole run when one verdict has no evidence, and releases it only after a person's fix passes", async () => {
+    const unread = reads.filter((b) => b.type === "tool_use" && !b.name.endsWith("get_invoice"));
+    const { go, approval } = await world([unread, [record], [{ type: "text", text: "done" }]]);
+    const result = await go();
+    expect(result.stop).toBe("held");
+    expect(result.failures).toEqual([{ invoice: number, why: expect.stringContaining("were not all read") }]);
+    expect(listPending(approval.stateDir)).toEqual([]);
+    const held = listHeld(approval.stateDir)[0]!;
+    expect(held.snapshot.verdicts).toHaveLength(1);
+    expect(recheck(approval.stateDir, held)).toHaveLength(1);
+    held.snapshot.verdicts[0] = { ...held.snapshot.verdicts[0]!, verdict: "needs_person" };
+    expect(recheck(approval.stateDir, held)).toEqual([]);
+    expect(listHeld(approval.stateDir)).toEqual([]);
   });
 });
