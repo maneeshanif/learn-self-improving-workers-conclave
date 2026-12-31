@@ -80,6 +80,14 @@ describe("cross-tenant: one company cannot read the other's AP records through a
     expect(JSON.stringify(other)).not.toMatch(/KF-/);
   });
 
+  // The Agent SDK checks an answer against the tool's declared output, and refuses one with a field too many.
+  it("get_purchase_order returns only the fields its output schema declares", async () => {
+    const data = (await callTool(k.token, "get_purchase_order", { po_ref: "KF-PO-1001" })).structuredContent!;
+    const lines = data.lines as object[];
+    expect(lines.length).toBeGreaterThan(0);
+    for (const line of lines) expect(Object.keys(line).sort()).toEqual(["product", "quantity", "unit_cost"]);
+  });
+
   it("get_purchase_order and get_goods_receipt", async () => {
     for (const tool of ["get_purchase_order", "get_goods_receipt"]) {
       const result = await callTool(k.token, tool, { po_ref: "LT-PO-1001" });

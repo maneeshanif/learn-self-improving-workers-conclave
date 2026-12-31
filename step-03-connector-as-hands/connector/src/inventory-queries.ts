@@ -89,7 +89,7 @@ export const GET_PO_SQL = `
 
 /** One purchase order's lines with product names and the cost copied when it was placed. $2 = po_id. */
 export const PO_DETAIL_LINES_SQL = `
-  SELECT l.line_no, p.name AS product, l.quantity, l.unit_cost::float8 AS unit_cost
+  SELECT p.name AS product, l.quantity, l.unit_cost::float8 AS unit_cost
     FROM purchase_order_lines l
     JOIN products p ON p.org_id = l.org_id AND p.product_id = l.product_id
    WHERE l.org_id = $1 AND l.po_id = $2::bigint
