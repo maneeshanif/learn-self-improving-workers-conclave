@@ -4,7 +4,7 @@ Model: claude-haiku-5-5
 
 ## The map: where each part of my step 3 loop goes
 
-Claude drafted this table and the next one at my request, from the Agent SDK docs (package version 0.3.358, read 31 December 2026). Nothing here has been run yet.
+Claude drafted this table and the next one at my request, from the Agent SDK docs (package version 0.3.358, read 31 December 2026). The code is in `worker/src/agent.ts`. It has been tested against a pretend API and connector, not yet against the real ones.
 
 | Part of my loop | With the SDK | What happens | What I still do |
 | --- | --- | --- | --- |
@@ -20,9 +20,9 @@ Claude drafted this table and the next one at my request, from the Agent SDK doc
 
 ## Defaults that matter for an unattended worker
 
-"Proposed" means not changed yet.
+I approved the "Changed to" column; it is set in `worker/src/agent.ts`.
 
-| Setting | Default | Proposed | Why |
+| Setting | Default | Changed to | Why |
 | --- | --- | --- | --- |
 | `tools` | Claude Code's built-in tools (files, shell, web) | `[]` | The job needs none of them |
 | `allowedTools` | empty | the four read tools and `record_verdict` | Approves these without asking; `propose_ready_to_pay` stays off the list so my callback is asked |
@@ -30,7 +30,7 @@ Claude drafted this table and the next one at my request, from the Agent SDK doc
 | `settingSources` | loads user, project and local settings | `[]` | Settings on my machine could add rules or tools |
 | `strictMcpConfig` | `false` | `true` | Otherwise other MCP servers on this machine can join the run |
 | `env` | the process inherits everything | only what it needs | Today that would include both companies' client secrets |
-| `persistSession` | `true`, under `~/.claude/projects/` | decide with the approval | Resuming a paused run needs the transcript |
+| `persistSession` | `true`, under `~/.claude/projects/` | `false` for now; to decide with the approval | Resuming a paused run needs the transcript |
 | `maxTurns` | none | 5 | My step 3 limit |
 | `maxBudgetUsd` | none | 0.01 | My step 3 limit; may need another look after the first run |
 | `CLAUDE_CODE_MAX_RETRIES` | 10 | 2 | As many as my loop |
@@ -38,6 +38,16 @@ Claude drafted this table and the next one at my request, from the Agent SDK doc
 | `ENABLE_TOOL_SEARCH` | connector tools are loaded on demand | `false` | Four tools need no search, and searching costs turns |
 | `systemPrompt` | a minimal prompt | my own string | My rules |
 | Telemetry | off | off | My own spans stay the record |
+
+## What building it showed
+
+Claude wrote this list, from tests of the real SDK against a pretend API and connector.
+
+- **The connector's "this is data" line is dropped.** The SDK passes the model only the structured copy of an answer. A hook puts the line back.
+- **A failed connector does not stop the model call.** The worker now asks the connector itself before starting the SDK.
+- **No strict mode** for a tool made with `tool()`, as far as I found. `record_verdict` still checks its input in my code.
+- **The SDK adds to each request** a description of the computer (working folder, system), its own opening line, and `effort: medium` with adaptive thinking. My step 3 loop sent none of these.
+- **Also set:** `CLAUDE_CODE_MAX_OUTPUT_TOKENS` 8000, `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` 1 and `CLAUDE_CODE_DISABLE_AUTO_MEMORY` 1.
 
 ## Decisions
 

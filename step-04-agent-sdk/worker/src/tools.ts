@@ -1,7 +1,6 @@
-import type Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
 
-const Verdict = z.strictObject({
+export const Verdict = z.strictObject({
   invoice_number: z.string().describe("The invoice_number, or the credit_number for a supplier credit"),
   verdict: z.enum(["match", "mismatch", "needs_person"]),
   reason: z.string().describe("One short sentence with the numbers that decide it"),
@@ -16,18 +15,16 @@ const Listing = z.object({
 });
 const ByOrder = z.object({ po_ref: z.string() });
 
-function definition(name: string, description: string, schema: z.ZodType): Anthropic.Beta.BetaTool {
-  const { $schema: _, ...input_schema } = z.toJSONSchema(schema) as Record<string, unknown>;
-  return { name, description, strict: true, input_schema: input_schema as Anthropic.Beta.BetaTool.InputSchema };
-}
-
-/** The connector marks its answers as data with a first line of prose; the JSON follows it. */
+/** A connector answer is JSON, or a line of prose marking it as data with the JSON after it. */
 function jsonIn(text: string): unknown {
-  try {
-    return JSON.parse(text.slice(text.indexOf("\n") + 1));
-  } catch {
-    return undefined;
+  for (const candidate of [text, text.slice(text.indexOf("\n") + 1)]) {
+    try {
+      return JSON.parse(candidate);
+    } catch {
+      // try the next shape
+    }
   }
+  return undefined;
 }
 
 /**
@@ -41,7 +38,7 @@ export function createTools() {
   const verdicts = new Map<string, Verdict>();
   let listComplete = false;
 
-  /** Called for every successful read the Model API made on the connector. */
+  /** Called for every successful read on the connector. */
   function observe(name: string, input: unknown, resultText: string): void {
     if (name === "list_open_invoices") {
       const page = Listing.safeParse(jsonIn(resultText));
@@ -84,9 +81,5 @@ export function createTools() {
     };
   }
 
-  const definitions = [
-    definition("record_verdict", "Save the verdict for one document, as soon as you have checked it. Verdicts not saved here count as not checked.", Verdict),
-  ];
-
-  return { definitions, run, observe, report };
+  return { run, observe, report };
 }

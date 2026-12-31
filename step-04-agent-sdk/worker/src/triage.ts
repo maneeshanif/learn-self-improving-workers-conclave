@@ -1,8 +1,7 @@
 import { parseArgs } from "node:util";
-import Anthropic from "@anthropic-ai/sdk";
+import { runAgent } from "./agent.ts";
 import { LIMITS, MODEL, PRICES } from "./config.ts";
 import { COMPANIES, connectorFor } from "./connector.ts";
-import { runLoop } from "./loop.ts";
 import { SYSTEM } from "./prompt.ts";
 import { createTools } from "./tools.ts";
 import { createTrace } from "./trace.ts";
@@ -22,9 +21,7 @@ if (!process.env.ANTHROPIC_API_KEY) {
 const tools = createTools();
 const connector = await connectorFor(company);
 const trace = createTrace(company);
-const result = await runLoop({
-  // Retries are ours (src/retry.ts), so the SDK's own are turned off.
-  client: new Anthropic({ maxRetries: 0 }),
+const result = await runAgent({
   tools,
   connector,
   model: MODEL,
@@ -53,7 +50,8 @@ console.log(`\nmatch: ${count("match")}, mismatch: ${count("mismatch")}, needs a
 
 console.log(`\ntrigger: npm run triage, company: ${company}, date: ${new Date().toISOString()}`);
 console.log(`stop reason: ${result.stop}${result.detail ? ` (${result.detail})` : ""}`);
-console.log(`model: ${MODEL}, cost: $${result.costUsd.toFixed(6)} (prices checked ${PRICES.checked})`);
+console.log(`model: ${MODEL}, cost: $${result.costUsd.toFixed(6)} (prices checked ${PRICES.checked}), SDK estimate: $${result.sdkCostUsd.toFixed(6)}`);
+console.log(`session id: ${result.sessionId}`);
 console.log(`tool calls: ${result.spans.length}, failed: ${result.spans.filter((s) => !s.ok).length}`);
 console.log(`run on the connector: ${result.spans.filter((s) => s.where === "connector").length}, in the worker: ${result.spans.filter((s) => s.where === "worker").length}`);
 const names = [...new Set(result.spans.map((s) => s.tool))];
