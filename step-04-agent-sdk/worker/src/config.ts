@@ -1,8 +1,9 @@
 // The model is pinned here and nowhere else, so a change is one reviewed line.
 export const MODEL = "claude-haiku-5-5";
 
-// The deployed MCP server (../connector). The Agent SDK's process, started by this worker, calls it.
-export const CONNECTOR_URL = "https://lsiw-step-04-connector.manees7865.workers.dev";
+// Step 3's deployed connector (NOTES.md, Decisions): the free plan has no room to deploy this step's copy.
+// The Agent SDK's process, started by this worker, calls it.
+export const CONNECTOR_URL = "https://lsiw-step-03-connector.manees7865.workers.dev";
 
 // US dollars per million tokens. Checked on 29 December 2026:
 // https://platform.claude.com/docs/en/about-claude/pricing

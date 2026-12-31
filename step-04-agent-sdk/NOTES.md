@@ -1,5 +1,7 @@
 # Step 04 notes
 
+Connector: https://lsiw-step-03-connector.manees7865.workers.dev/mcp (step 3's; see Decisions)
+
 Model: claude-haiku-5-5
 
 ## The map: where each part of my step 3 loop goes
@@ -53,3 +55,4 @@ Claude wrote this list, from tests of the real SDK against a pretend API and con
 
 | Decision | Options I considered | Who decided | Why | What would change it |
 | --- | --- | --- | --- | --- |
+| Which connector step 4 runs against (the free Cloudflare plan is full: 10 of 10 D1, 10 of 10 Hyperdrive) | A: step 3's live connector. B: run the step 4 copy on my computer. C: delete old Part I resources and deploy | Claude's suggestion I accepted | Preserve my completed Part I work | Room on Cloudflare, or a step that changes the connector |
