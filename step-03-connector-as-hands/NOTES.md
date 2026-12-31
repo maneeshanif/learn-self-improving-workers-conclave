@@ -8,7 +8,7 @@ Practice: 13 of 13 (1 C, 2 C, 3 B, 4 A, 5 C, 6 B, 7 C, 8 D, 9 B, 10 B C, 11 D, 1
 
 Missed: none
 
-Hours:
+Hours: About 10 hours
 
 ## Decisions
 
