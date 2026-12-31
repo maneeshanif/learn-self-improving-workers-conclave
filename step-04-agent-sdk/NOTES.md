@@ -51,6 +51,21 @@ Claude wrote this list, from tests of the real SDK against a pretend API and con
 - **The SDK adds to each request** a description of the computer (working folder, system), its own opening line, and `effort: medium` with adaptive thinking. My step 3 loop sent none of these.
 - **Also set:** `CLAUDE_CODE_MAX_OUTPUT_TOKENS` 8000, `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` 1 and `CLAUDE_CODE_DISABLE_AUTO_MEMORY` 1.
 
+## Step 3 loop against the SDK: Karachi Foods
+
+Claude wrote this from the run output. Both runs used the step 3 connector.
+
+| | Step 3, my loop | Step 4, first run | Step 4, after the connector fix |
+| --- | --- | --- | --- |
+| Turns | 2 | 5 (turn limit) | 4 |
+| Tool calls, failed | 56, 0 | 71, 29 | 56, 0 |
+| Documents checked | 15 of 15 | 14 of 15 | 15 of 15 |
+| Match, mismatch, needs a person | 10, 2, 3 | 0, 0, 14 | 10, 2, 3 |
+| Cost | $0.006185 | $0.006684 | $0.005588 |
+
+- **What failed first:** `get_purchase_order` returned a `line_no` field its output schema forbids. The Model API did not check this; the SDK does. Fixed in the step 3 and step 4 connector code, and step 3's was redeployed.
+- **Trace:** the SDK run has a session id and one request id per model call. Tool calls on the connector now have a measured time. A model call's time is measured from the last tool answer, so it is close but not exact.
+
 ## Decisions
 
 | Decision | Options I considered | Who decided | Why | What would change it |

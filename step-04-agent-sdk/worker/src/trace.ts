@@ -18,7 +18,7 @@ export function createTrace(company: string) {
 
   return {
     root,
-    span: (name: string): Span => tracer.startSpan(name, {}, parent),
+    span: (name: string, startTime?: number): Span => tracer.startSpan(name, { startTime }, parent),
     // OTLP JSON, so any OpenTelemetry viewer can read it.
     save(dir: string): string {
       root.end();

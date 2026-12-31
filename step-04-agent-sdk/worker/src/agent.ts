@@ -107,6 +107,8 @@ export async function runAgent(run: RunOptions): Promise<RunResult> {
   let current: Call | undefined;
   let sessionId = "";
   let sdkCostUsd = 0;
+  // The SDK does not say when it sends a request: it is when the run starts, or when the last tool has answered.
+  let asked = Date.now();
 
   const shortName = (name: string) => name.replace(/^mcp__[^_]+__/, "");
   const endTool = (id: string, name: string, input: unknown, ms: number, ok: boolean) => {
@@ -117,6 +119,7 @@ export async function runAgent(run: RunOptions): Promise<RunResult> {
     if (!ok) span?.setStatus({ code: SpanStatusCode.ERROR });
     span?.end();
     open.delete(id);
+    asked = Date.now();
   };
 
   const before = async (hook: HookInput) => {
@@ -243,7 +246,7 @@ export async function runAgent(run: RunOptions): Promise<RunResult> {
         // One span per API call, from its first event to its last.
         if (event.type === "message_start") {
           endCall();
-          const span = trace?.span(`chat ${model}`);
+          const span = trace?.span(`chat ${model}`, asked);
           span?.setAttributes({ "gen_ai.operation.name": "chat", "gen_ai.request.model": model });
           current = { id: event.message.id, model: { ...event.message.usage }, stopReason: null, span };
         }

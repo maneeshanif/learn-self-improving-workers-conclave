@@ -15,6 +15,6 @@ for (const s of spans) {
   const ms = Number((BigInt(s.endTimeUnixNano) - BigInt(s.startTimeUnixNano)) / 1_000_000n);
   const cost = get("lsiw.cost_usd");
   const extra = [get("lsiw.input"), cost === undefined ? undefined : `$${Number(cost).toFixed(6)}`, get("lsiw.request_id"), get("lsiw.stop_reason")];
-  const took = get("lsiw.where") === "connector" ? "on the connector (time not reported)" : `${ms} ms`;
+  const took = get("lsiw.where") === "connector" ? `${ms} ms on the connector` : `${ms} ms`;
   console.log(`${s.parentSpanId ? "  " : ""}${s.status.code === 2 ? "FAIL " : ""}${s.name}  ${took}  ${extra.filter(Boolean).join("  ")}`);
 }
