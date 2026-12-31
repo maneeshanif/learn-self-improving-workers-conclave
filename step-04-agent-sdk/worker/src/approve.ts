@@ -52,7 +52,7 @@ const tracePath = trace.save("traces");
 console.log(`\napproved: ${approved.join(", ") || "none"}`);
 console.log(`rejected: ${pending.proposals.filter((p) => !approved.includes(p.invoice_number)).map((p) => p.invoice_number).join(", ") || "none"}`);
 console.log(`stop reason: ${result.stop}${result.detail ? ` (${result.detail})` : ""}`);
-console.log(`cost: first half $${pending.spentUsd.toFixed(6)}, second half $${result.costUsd.toFixed(6)} (SDK estimate $${result.sdkCostUsd.toFixed(6)})`);
+console.log(`cost: first half $${pending.spentUsd.toFixed(6)}, second half $${result.costUsd.toFixed(6)} (SDK estimate for the whole run $${result.sdkCostUsd.toFixed(6)})`);
 console.log(`session id: ${result.sessionId}`);
 console.log(`request ids: ${result.requestIds.join(", ")}`);
 console.log(`trace: ${tracePath}`);

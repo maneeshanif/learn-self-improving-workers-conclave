@@ -219,8 +219,8 @@ export async function runAgent(run: RunOptions): Promise<RunResult> {
     ...(resume ? { resume: resume.pending.sessionId } : {}),
     includePartialMessages: true,
     maxTurns: limits.maxTurns,
-    // One limit for the whole run: what the first half spent is taken off.
-    maxBudgetUsd: limits.maxCostUsd - (resume?.pending.spentUsd ?? 0),
+    // One limit for the whole run: a resumed session brings the first half's cost with it.
+    maxBudgetUsd: limits.maxCostUsd,
     abortController: abort,
     env: childEnv(env, limits, stateDir && join(stateDir, "sessions")),
     canUseTool: async (name, input) => {

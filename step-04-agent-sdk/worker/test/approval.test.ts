@@ -77,6 +77,8 @@ describe("propose_ready_to_pay", { timeout: 120_000 }, () => {
     expect(rows).toHaveLength(2);
     expect(rows[1]).toContain(`"${number}","karachi-foods","'=qty 17, price 7200","${first.sessionId}",`);
     expect(lastResult()).toContain("recorded");
+    // The SDK carries the first half's cost into a resumed session, so the limit must not be lowered again.
+    expect(lastResult()).toContain("/$1;");
     expect(listPending(approval.stateDir)).toEqual([]);
   });
 
