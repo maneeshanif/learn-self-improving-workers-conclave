@@ -69,7 +69,7 @@ describe("propose_ready_to_pay", { timeout: 120_000 }, () => {
   });
 
   it("writes the row only after approval, in a resumed run", async () => {
-    const { go, approval, lastResult } = await world([reads, [record], [propose]]);
+    const { go, approval, lastResult, model } = await world([reads, [record], [propose]]);
     const first = await go();
     const second = await go([number]);
     expect(second).toMatchObject({ stop: "finished", detail: "", sessionId: first.sessionId });
