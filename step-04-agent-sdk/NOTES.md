@@ -70,4 +70,5 @@ Claude wrote this from the run output. Both runs used the step 3 connector.
 
 | Decision | Options I considered | Who decided | Why | What would change it |
 | --- | --- | --- | --- | --- |
+| Where a run waits when a proposal needs my approval | Wait in the terminal until I type yes or no. Save the run, end it, and resume when I answer | Me | (not stated; I chose it for the case where I am away for two hours) | A person who always answers within minutes |
 | Which connector step 4 runs against (the free Cloudflare plan is full: 10 of 10 D1, 10 of 10 Hyperdrive) | A: step 3's live connector. B: run the step 4 copy on my computer. C: delete old Part I resources and deploy | Claude's suggestion I accepted | Preserve my completed Part I work | Room on Cloudflare, or a step that changes the connector |
