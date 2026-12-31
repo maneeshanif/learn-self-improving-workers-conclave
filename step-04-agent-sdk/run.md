@@ -19,5 +19,5 @@ A real run on 1 January 2027 (Pakistan time) on the Claude Agent SDK. `trace.png
 ## The approval
 
 - **Approved (9):** KF-INV-3001, 3005, 3006, 3007, 3008, 3010, 3011, 3012, 3013. Each has one row in `worker/approvals.csv` (not committed).
-- **Rejected (1):** KF-INV-3003. No row was written. It passed the code's match check; the person held it back.
+- **Rejected (1):** KF-INV-3003. No row was written. It passed the code's match check. I rejected it only to produce the rejection this step's evidence needs, not for a business reason.
 - Nothing was paid. A row is only a proposal.
