@@ -1,0 +1,145 @@
+[
+  {
+    "receiptNumber": "LT-GRN-2001",
+    "poNumber": "LT-PO-1001",
+    "receivedDate": "2026-12-05",
+    "lines": [
+      {
+        "sku": "FLOUR-20",
+        "quantityReceived": 17
+      }
+    ]
+  },
+  {
+    "receiptNumber": "LT-GRN-2002",
+    "poNumber": "LT-PO-1002",
+    "receivedDate": "2026-12-06",
+    "lines": [
+      {
+        "sku": "PAPER-A4",
+        "quantityReceived": 24
+      }
+    ]
+  },
+  {
+    "receiptNumber": "LT-GRN-2003",
+    "poNumber": "LT-PO-1003",
+    "receivedDate": "2026-12-07",
+    "lines": [
+      {
+        "sku": "JUICE-12",
+        "quantityReceived": 31
+      }
+    ]
+  },
+  {
+    "receiptNumber": "LT-GRN-2004",
+    "poNumber": "LT-PO-1004",
+    "receivedDate": "2026-12-08",
+    "lines": [
+      {
+        "sku": "DETER-5",
+        "quantityReceived": 38
+      }
+    ]
+  },
+  {
+    "receiptNumber": "LT-GRN-2005",
+    "poNumber": "LT-PO-1005",
+    "receivedDate": "2026-12-09",
+    "lines": [
+      {
+        "sku": "FLOUR-20",
+        "quantityReceived": 14
+      }
+    ]
+  },
+  {
+    "receiptNumber": "LT-GRN-2006",
+    "poNumber": "LT-PO-1006",
+    "receivedDate": "2026-12-10",
+    "lines": [
+      {
+        "sku": "PAPER-A4",
+        "quantityReceived": 21
+      }
+    ]
+  },
+  {
+    "receiptNumber": "LT-GRN-2007",
+    "poNumber": "LT-PO-1007",
+    "receivedDate": "2026-12-11",
+    "lines": [
+      {
+        "sku": "JUICE-12",
+        "quantityReceived": 28
+      }
+    ]
+  },
+  {
+    "receiptNumber": "LT-GRN-2008",
+    "poNumber": "LT-PO-1008",
+    "receivedDate": "2026-12-12",
+    "lines": [
+      {
+        "sku": "DETER-5",
+        "quantityReceived": 35
+      }
+    ]
+  },
+  {
+    "receiptNumber": "LT-GRN-2009",
+    "poNumber": "LT-PO-1009",
+    "receivedDate": "2026-12-13",
+    "lines": [
+      {
+        "sku": "FLOUR-20",
+        "quantityReceived": 7
+      }
+    ]
+  },
+  {
+    "receiptNumber": "LT-GRN-2010",
+    "poNumber": "LT-PO-1010",
+    "receivedDate": "2026-12-14",
+    "lines": [
+      {
+        "sku": "PAPER-A4",
+        "quantityReceived": 18
+      }
+    ]
+  },
+  {
+    "receiptNumber": "LT-GRN-2011",
+    "poNumber": "LT-PO-1011",
+    "receivedDate": "2026-12-15",
+    "lines": [
+      {
+        "sku": "JUICE-12",
+        "quantityReceived": 25
+      }
+    ]
+  },
+  {
+    "receiptNumber": "LT-GRN-2012",
+    "poNumber": "LT-PO-1012",
+    "receivedDate": "2026-12-16",
+    "lines": [
+      {
+        "sku": "DETER-5",
+        "quantityReceived": 32
+      }
+    ]
+  },
+  {
+    "receiptNumber": "LT-GRN-2013",
+    "poNumber": "LT-PO-1013",
+    "receivedDate": "2026-12-17",
+    "lines": [
+      {
+        "sku": "FLOUR-20",
+        "quantityReceived": 39
+      }
+    ]
+  }
+]
