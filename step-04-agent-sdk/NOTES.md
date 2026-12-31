@@ -32,9 +32,9 @@ I approved the "Changed to" column; it is set in `worker/src/agent.ts`.
 | `settingSources` | loads user, project and local settings | `[]` | Settings on my machine could add rules or tools |
 | `strictMcpConfig` | `false` | `true` | Otherwise other MCP servers on this machine can join the run |
 | `env` | the process inherits everything | only what it needs | Today that would include both companies' client secrets |
-| `persistSession` | `true`, under `~/.claude/projects/` | `false` for now; to decide with the approval | Resuming a paused run needs the transcript |
+| `persistSession` | `true`, under `~/.claude/projects/` | `true` for triage runs, kept in the git-ignored `worker/state/sessions/` | A run that stops for my approval can only resume from its saved conversation. It holds supplier data; the SDK deletes old sessions after 30 days |
 | `maxTurns` | none | 5 | My step 3 limit |
-| `maxBudgetUsd` | none | 0.01 | My step 3 limit; may need another look after the first run |
+| `maxBudgetUsd` | none | 0.02 for the whole run, both halves | A run that resumes calls the model again |
 | `CLAUDE_CODE_MAX_RETRIES` | 10 | 2 | As many as my loop |
 | `API_TIMEOUT_MS` | 600000 | 90000 | My step 3 limit |
 | `ENABLE_TOOL_SEARCH` | connector tools are loaded on demand | `false` | Four tools need no search, and searching costs turns |
@@ -71,4 +71,6 @@ Claude wrote this from the run output. Both runs used the step 3 connector.
 | Decision | Options I considered | Who decided | Why | What would change it |
 | --- | --- | --- | --- | --- |
 | Where a run waits when a proposal needs my approval | Wait in the terminal until I type yes or no. Save the run, end it, and resume when I answer | Me | (not stated; I chose it for the case where I am away for two hours) | A person who always answers within minutes |
+| Dollar cap for a run with an approval | Keep $0.01. Raise to $0.02 for the whole run, counting both halves | Claude's suggestion I accepted | A resumed run calls the model again | A run that costs much less or more than expected |
+| How many times a run pauses | Once per invoice. One call with every match, answered invoice by invoice | Claude's suggestion I accepted | One pause and one resume, not up to ten | A person who needs to answer invoices at different times |
 | Which connector step 4 runs against (the free Cloudflare plan is full: 10 of 10 D1, 10 of 10 Hyperdrive) | A: step 3's live connector. B: run the step 4 copy on my computer. C: delete old Part I resources and deploy | Claude's suggestion I accepted | Preserve my completed Part I work | Room on Cloudflare, or a step that changes the connector |

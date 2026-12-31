@@ -17,7 +17,7 @@ export const PRICES = {
 // The learner's design call (NOTES.md, final row). Change it there first.
 export const LIMITS = {
   maxTurns: 5,
-  maxCostUsd: 0.01,
+  maxCostUsd: 0.02,
   maxSeconds: 300,
   requestTimeoutSeconds: 90,
   retryWaitsSeconds: [2, 5],

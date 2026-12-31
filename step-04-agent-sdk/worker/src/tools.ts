@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { Snapshot } from "./approvals.ts";
 
 export const Verdict = z.strictObject({
   invoice_number: z.string().describe("The invoice_number, or the credit_number for a supplier credit"),
@@ -14,6 +15,17 @@ const Listing = z.object({
   next_cursor: z.string().nullable(),
 });
 const ByOrder = z.object({ po_ref: z.string() });
+const InvoiceAnswer = z.object({ invoice_number: z.string(), lines: z.array(z.object({ product: z.string(), quantity: z.number(), unit_price: z.number() })) });
+const OrderAnswer = z.object({ po_ref: z.string(), lines: z.array(z.object({ product: z.string(), quantity: z.number(), unit_cost: z.number() })) });
+const ReceiptAnswer = z.object({
+  po_ref: z.string(),
+  totals: z.array(z.object({ product: z.string(), received: z.number(), billed: z.number() })),
+  invoices_billing_this_order: z.array(z.string()),
+});
+
+// The learner's match rule (NOTES.md, step 3): price within 2% of the order's, either way.
+const PRICE_TOLERANCE = 0.02;
+type PricedLine = Snapshot["invoices"][number][1][number];
 
 /** A connector answer is JSON, or a line of prose marking it as data with the JSON after it. */
 function jsonIn(text: string): unknown {
@@ -37,6 +49,9 @@ export function createTools() {
   const credited = new Set<string>(); // invoices with an unused credit recorded against them
   const verdicts = new Map<string, Verdict>();
   let listComplete = false;
+  const invoices = new Map<string, PricedLine[]>();
+  const orders = new Map<string, PricedLine[]>();
+  const receipts = new Map<string, Snapshot["receipts"][number][1]>();
 
   /** Called for every successful read on the connector. */
   function observe(name: string, input: unknown, resultText: string): void {
@@ -50,6 +65,19 @@ export function createTools() {
       }
       listComplete = page.data.next_cursor === null;
       return;
+    }
+    if (name === "get_invoice") {
+      const invoice = InvoiceAnswer.safeParse(jsonIn(resultText));
+      if (invoice.success) invoices.set(invoice.data.invoice_number, invoice.data.lines.map((l) => ({ product: l.product, quantity: l.quantity, price: l.unit_price })));
+      return;
+    }
+    if (name === "get_purchase_order") {
+      const answer = OrderAnswer.safeParse(jsonIn(resultText));
+      if (answer.success) orders.set(answer.data.po_ref, answer.data.lines.map((l) => ({ product: l.product, quantity: l.quantity, price: l.unit_cost })));
+    }
+    if (name === "get_goods_receipt") {
+      const answer = ReceiptAnswer.safeParse(jsonIn(resultText));
+      if (answer.success) receipts.set(answer.data.po_ref, { totals: answer.data.totals, bills: answer.data.invoices_billing_this_order });
     }
     const order = ByOrder.safeParse(input);
     if (order.success && name === "get_purchase_order") lookedUp.add(`order:${order.data.po_ref}`);
@@ -81,5 +109,51 @@ export function createTools() {
     };
   }
 
-  return { run, observe, report };
+  /**
+   * Why an invoice may not be proposed for payment, or nothing. Worked out here from the records the worker read:
+   * the model's verdict has to be "match" too, but it is never enough.
+   */
+  function refusal(invoice: string): string | undefined {
+    const po = open.get(invoice);
+    if (po === undefined) return "it is not an open invoice of this company";
+    if (verdicts.get(invoice)?.verdict !== "match") return "it has no saved verdict of match";
+    if (credited.has(invoice)) return "it has an unused credit against it";
+    const billed = invoices.get(invoice);
+    const ordered = po ? orders.get(po) : undefined;
+    const receipt = po ? receipts.get(po) : undefined;
+    if (!billed?.length || !ordered || !receipt) return "its lines, purchase order and goods receipt were not all read";
+    const products = new Set([...billed, ...ordered].map((l) => l.product));
+    for (const product of products) {
+      const mine = billed.filter((l) => l.product === product);
+      const theirs = ordered.filter((l) => l.product === product);
+      const quantity = (lines: PricedLine[]) => lines.reduce((sum, l) => sum + l.quantity, 0);
+      const total = receipt.totals.find((t) => t.product === product);
+      if (!theirs.length || quantity(mine) !== quantity(theirs)) return `the billed quantity of ${product} is not the ordered quantity`;
+      if (!total || total.received !== quantity(mine)) return `the billed quantity of ${product} is not the received quantity`;
+      if (mine.some((l) => theirs.every((t) => Math.abs(l.price - t.price) > t.price * PRICE_TOLERANCE + 1e-9))) return `the price of ${product} is more than 2% from the order`;
+      // Of two bills for one delivery, only the earlier one (the connector lists them oldest first) can be proposed.
+      if (total.billed > total.received && receipt.bills[0] !== invoice) return "it is a second bill for the same delivery";
+    }
+    return undefined;
+  }
+
+  const snapshot = (): Snapshot => ({
+    open: [...open], lookedUp: [...lookedUp], credited: [...credited], verdicts: [...verdicts.values()],
+    invoices: [...invoices], orders: [...orders], receipts: [...receipts], listComplete,
+  });
+
+  function restore(saved: Snapshot): void {
+    for (const [k, v] of saved.open) open.set(k, v);
+    for (const k of saved.lookedUp) lookedUp.add(k);
+    for (const k of saved.credited) credited.add(k);
+    for (const v of saved.verdicts) verdicts.set(v.invoice_number, v);
+    for (const [k, v] of saved.invoices) invoices.set(k, v);
+    for (const [k, v] of saved.orders) orders.set(k, v);
+    for (const [k, v] of saved.receipts) receipts.set(k, v);
+    listComplete = saved.listComplete;
+  }
+
+  const reasonFor = (invoice: string) => verdicts.get(invoice)?.reason ?? "";
+
+  return { run, observe, report, refusal, snapshot, restore, reasonFor };
 }

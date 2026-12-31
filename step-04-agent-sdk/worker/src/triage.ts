@@ -1,5 +1,6 @@
 import { parseArgs } from "node:util";
 import { runAgent } from "./agent.ts";
+import { listPending } from "./approvals.ts";
 import { LIMITS, MODEL, PRICES } from "./config.ts";
 import { COMPANIES, connectorFor } from "./connector.ts";
 import { SYSTEM } from "./prompt.ts";
@@ -29,10 +30,11 @@ const result = await runAgent({
   prompt: "Triage the open supplier documents.",
   limits: LIMITS,
   trace,
+  approval: { company, stateDir: "state", csv: "approvals.csv" },
 });
 const tracePath = trace.save("traces");
 const { checked, unchecked, listComplete } = tools.report();
-const complete = result.stop === "finished" && listComplete && unchecked.length === 0;
+const complete = (result.stop === "finished" || result.stop === "awaiting_approval") && listComplete && unchecked.length === 0;
 
 for (const t of result.turns) {
   console.log(`turn ${t.turn}: stop_reason=${t.stopReason}, in ${t.input}, cache write ${t.cacheWrite}, cache read ${t.cacheRead}, out ${t.output}, $${t.costUsd.toFixed(6)}`);
@@ -58,4 +60,10 @@ const names = [...new Set(result.spans.map((s) => s.tool))];
 console.log(`tools called: ${names.map((n) => `${n} x${result.spans.filter((s) => s.tool === n).length}`).join(", ")}`);
 console.log(`request ids: ${result.requestIds.join(", ")}`);
 console.log(`trace: ${tracePath}`);
+if (result.stop === "awaiting_approval") {
+  const pending = listPending("state").find((p) => p.sessionId === result.sessionId);
+  console.log(`\nWAITING FOR YOUR APPROVAL. Proposed as ready to pay (nothing is paid):`);
+  for (const p of pending?.proposals ?? []) console.log(`  ${p.invoice_number}  ${p.reason}`);
+  console.log("The run is saved. Answer when you like with: npm run approve");
+}
 if (!complete) process.exitCode = 1;

@@ -9,6 +9,7 @@
     "triage": "node --env-file-if-exists=../../.env --env-file-if-exists=.env src/triage.ts",
     "dev": "node --watch --env-file-if-exists=../../.env --env-file-if-exists=.env src/triage.ts",
     "trace": "node src/show-trace.ts",
+    "approve": "node --env-file-if-exists=../../.env --env-file-if-exists=.env src/approve.ts",
     "test": "vitest run --passWithNoTests",
     "typecheck": "tsc -p tsconfig.json"
   },
